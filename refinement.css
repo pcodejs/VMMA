@@ -1121,3 +1121,61 @@ details[open] > summary > .disclosure-mark::after {
   .hero-heading .hero-info-strip { padding-top: 14px; gap: 12px; }
   .hero-centered .hero-keyvisual-live { margin-bottom: 8px; }
 }
+
+/* Confirmed profiles use the supplied photographs in one consistent portrait ratio. */
+#main .portfolio-speakers .speaker-list-confirmed {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+#main .portfolio-speakers .speaker-list-confirmed .speaker-card {
+  grid-template-columns: 168px minmax(0, 1fr);
+}
+#main .portfolio-speakers .speaker-portrait.editorial-portrait {
+  height: auto;
+  aspect-ratio: auto;
+  min-height: 0;
+  align-items: flex-start;
+  padding: 24px 0 24px 24px;
+  background: none;
+  border: 0;
+}
+.editorial-portrait::before,
+.editorial-portrait::after { display: none; }
+#main .portfolio-speakers .speaker-portrait.editorial-portrait img {
+  display: block;
+  width: 144px;
+  height: 180px;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+}
+.dialog-portrait.editorial-portrait {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dialog-portrait.editorial-portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  #main .portfolio-speakers .speaker-list-confirmed .speaker-card { grid-template-columns: 132px minmax(0, 1fr); }
+  #main .portfolio-speakers .speaker-portrait.editorial-portrait { padding: 22px 0 22px 20px; }
+  #main .portfolio-speakers .speaker-portrait.editorial-portrait img { width: 112px; height: 140px; }
+}
+@media (max-width: 850px) {
+  #main .portfolio-speakers .speaker-list-confirmed { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  #main .portfolio-speakers .speaker-list-confirmed .speaker-card { grid-template-columns: 104px minmax(0, 1fr); }
+  #main .portfolio-speakers .speaker-portrait.editorial-portrait { padding: 20px 0 20px 16px; }
+  #main .portfolio-speakers .speaker-portrait.editorial-portrait img { width: 88px; height: 110px; }
+}

@@ -183,7 +183,7 @@
       const isDraft = content.speakersStatus === 'draft';
       $('#dialog-description').textContent = isDraft ? 'Hồ sơ dự kiến · Thông tin đang được Ban Tổ chức xác nhận.' : 'Thông tin khách mời / diễn giả';
       const image = safeImageUrl(speaker.image);
-      $('#dialog-speaker').innerHTML = `${image ? `<div class="dialog-portrait${speaker.imageStyle === 'portfolio' ? ' portfolio-portrait' : speaker.imageStyle === 'framed' ? ' framed' : ''}"><img src="${escape(image)}" alt="Chân dung ${escape(speaker.name)}"></div>` : ''}<div class="dialog-speaker-copy"><dl><div><dt>Chức danh</dt><dd>${escape(speaker.title || 'Đang cập nhật')}</dd></div><div><dt>Doanh nghiệp / tổ chức</dt><dd>${escape(speaker.organization || 'Đang cập nhật')}</dd></div><div><dt>Vai trò tại diễn đàn</dt><dd>${escape(speaker.forumRole || 'Đang cập nhật')}${isDraft ? ' <span>· Dự kiến</span>' : ''}</dd></div></dl><h3>Sơ lược tiểu sử</h3><p>${escape(speaker.bio || 'Tiểu sử đang được cập nhật.')}</p></div>`;
+      $('#dialog-speaker').innerHTML = `${image ? `<div class="dialog-portrait${speaker.imageStyle === 'editorial' ? ' editorial-portrait' : speaker.imageStyle === 'portfolio' ? ' portfolio-portrait' : speaker.imageStyle === 'framed' ? ' framed' : ''}"><img src="${escape(image)}" alt="Chân dung ${escape(speaker.name)}" width="480" height="600"></div>` : ''}<div class="dialog-speaker-copy"><dl><div><dt>Chức danh</dt><dd>${escape(speaker.title || 'Đang cập nhật')}</dd></div><div><dt>Doanh nghiệp / tổ chức</dt><dd>${escape(speaker.organization || 'Đang cập nhật')}</dd></div><div><dt>Vai trò tại diễn đàn</dt><dd>${escape(speaker.forumRole || 'Đang cập nhật')}${isDraft ? ' <span>· Dự kiến</span>' : ''}</dd></div></dl><h3>Sơ lược tiểu sử</h3><p>${escape(speaker.bio || 'Tiểu sử đang được cập nhật.')}</p></div>`;
     }
     dialog.showModal(); document.body.style.overflow = 'hidden';
   }
@@ -205,24 +205,24 @@
 
   if(content.speakers.length) {
     $('#speaker-list').classList.toggle('speaker-list-five',content.speakers.length === 5);
+    $('#speaker-list').classList.toggle('speaker-list-confirmed', content.speakersStatus === 'confirmed');
     $('#speaker-pending').hidden = true;
     $('#speaker-draft-notice').hidden = content.speakersStatus !== 'draft';
     $('#speaker-count').textContent = `${content.speakers.length} hồ sơ`;
     content.speakers.forEach((speaker, index) => {
       const card = document.createElement('article'); card.className = 'speaker-card';
       const image = safeImageUrl(speaker.image);
-      card.innerHTML = `<div class="speaker-portrait${speaker.imageStyle === 'portfolio' ? ' portfolio-portrait' : speaker.imageStyle === 'framed' ? ' framed' : ''}">${image ? `<img src="${escape(image)}" alt="Chân dung ${escape(speaker.name)}" loading="lazy" decoding="async">` : ''}</div><div class="speaker-copy"><h3>${escape(speaker.name)}</h3><div class="speaker-meta"><p class="speaker-title">${escape(speaker.title)}</p><p class="speaker-organization">${escape(speaker.organization)}</p></div><span class="speaker-role">${escape(speaker.forumRole || 'Vai trò đang cập nhật')}${content.speakersStatus === 'draft' ? ' · Dự kiến' : ''}</span><p class="speaker-bio">${escape(speaker.bio || 'Tiểu sử đang được cập nhật.')}</p><button aria-label="Xem hồ sơ ${escape(speaker.name)}" aria-haspopup="dialog">Xem hồ sơ <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div>`;
+      card.innerHTML = `<div class="speaker-portrait${speaker.imageStyle === 'editorial' ? ' editorial-portrait' : speaker.imageStyle === 'portfolio' ? ' portfolio-portrait' : speaker.imageStyle === 'framed' ? ' framed' : ''}">${image ? `<img src="${escape(image)}" alt="Chân dung ${escape(speaker.name)}" width="480" height="600" loading="lazy" decoding="async">` : ''}</div><div class="speaker-copy"><h3>${escape(speaker.name)}</h3><div class="speaker-meta"><p class="speaker-title">${escape(speaker.title)}</p><p class="speaker-organization">${escape(speaker.organization)}</p></div><span class="speaker-role">${escape(speaker.forumRole || 'Vai trò đang cập nhật')}${content.speakersStatus === 'draft' ? ' · Dự kiến' : ''}</span><p class="speaker-bio">${escape(speaker.bio || 'Tiểu sử đang được cập nhật.')}</p><button aria-label="Xem hồ sơ ${escape(speaker.name)}" aria-haspopup="dialog">Xem hồ sơ <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div>`;
       card.querySelector('button').addEventListener('click',() => openInfo('speaker',speaker)); $('#speaker-list').append(card);
     });
   }
   if(content.partners.length) {
     $('#partner-announcement').hidden = true;
     const partnerGroups = [
-      ['diamond', 'Nhà tài trợ Kim cương'],
-      ['gold', 'Nhà tài trợ Vàng'],
-      ['bronze', 'Nhà tài trợ Đồng'],
+      ['coorganizer', 'Đơn vị phối hợp tổ chức'],
       ['strategic', 'Đối tác chiến lược'],
-      ['companion', 'Đơn vị đồng hành']
+      ['companion', 'Đơn vị đồng hành'],
+      ['sponsor', 'Nhà tài trợ']
     ];
     partnerGroups.forEach(([tier, label]) => {
       const partners = content.partners.filter(partner => partner.tier === tier);
@@ -230,11 +230,12 @@
       const group = document.createElement('section');
       group.className = `sponsor-group sponsor-group-${tier}`;
       group.setAttribute('aria-labelledby', `sponsor-heading-${tier}`);
-      group.innerHTML = `<h3 id="sponsor-heading-${tier}">${escape(label)}</h3><div class="sponsor-logo-grid"></div>`;
+      group.innerHTML = `<h3 id="sponsor-heading-${tier}">${escape(label)}</h3><div class="sponsor-logo-grid"></div>${partners.some(partner => partner.featured) ? '<div class="sponsor-logo-grid sponsor-logo-grid-secondary"></div>' : ''}`;
       partners.forEach(partner => {
         const node = document.createElement('div');
         node.className = 'sponsor-logo';
         const logo = safeImageUrl(partner.logo);
+        const grid = group.querySelector(partners.some(item => item.featured) && !partner.featured ? '.sponsor-logo-grid-secondary' : '.sponsor-logo-grid');
         node.innerHTML = logo ? `<img src="${escape(logo)}" alt="${escape(partner.name)}" width="400" height="160" loading="lazy" decoding="async">` : `<p>${escape(partner.name)}</p>`;
         const url = safeUrl(partner.url);
         if (url) {
@@ -243,8 +244,8 @@
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
           link.append(node);
-          group.querySelector('.sponsor-logo-grid').append(link);
-        } else group.querySelector('.sponsor-logo-grid').append(node);
+          grid.append(link);
+        } else grid.append(node);
       });
       $('#partner-list').append(group);
     });

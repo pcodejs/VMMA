@@ -1,4 +1,4 @@
-/* Event and sponsorship details approved by the organiser on 12 November 2026. */
+/* Speaker profiles and logo groups updated from organiser materials shared on 21–22 November 2026. */
 window.VMAA_CONTENT = {
   "event": {
     "name": "Diễn đàn M&A Miền Trung 2026",
@@ -15,119 +15,155 @@ window.VMAA_CONTENT = {
     "partnership": "#lien-he",
     "contactEmail": "vmaacentral@gmail.com"
   },
-  "speakersStatus": "draft",
+  "speakersStatus": "confirmed",
   "speakers": [
     {
       "name": "Dương Thùy Dung",
-      "title": "Giám đốc Điều hành, Trưởng Bộ phận Định giá, Nghiên cứu & Tư vấn",
+      "title": "Giám đốc Điều hành",
       "organization": "CBRE Việt Nam",
-      "forumRole": "Diễn giả",
-      "image": "assets/speakers/duong-thuy-dung.png",
-      "imageStyle": "portfolio",
-      "bio": "Hội viên RICS (MRICS), chuyên về đầu tư tài chính bất động sản. Phụ trách Nghiên cứu, Tư vấn phát triển, Khách sạn và Thẩm định giá. Từng quản lý dự án đầu tư xây dựng tại Feikema B.V. (Hà Lan)."
+      "forumRole": "Opening Keynote",
+      "image": "assets/speakers/duong-thuy-dung-20261123.webp",
+      "imageStyle": "editorial",
+      "bio": "Hơn 20 năm kinh nghiệm trong thị trường bất động sản và đầu tư tại Việt Nam. Phụ trách các mảng Định giá, Nghiên cứu và Tư vấn tại CBRE Việt Nam. Hội viên RICS (MRICS), chuyên về tài chính và đầu tư bất động sản."
     },
     {
-      "name": "Nguyễn Đức Kiên",
-      "title": "Chủ tịch",
+      "name": "TS. Nguyễn Đức Kiên",
+      "title": "Chuyên gia kinh tế · Phó Chủ tịch Điều hành",
       "organization": "Hiệp hội Mua bán và Sáp nhập Doanh nghiệp Việt Nam (VMAA)",
-      "forumRole": "Diễn giả",
-      "image": "assets/speakers/nguyen-duc-kien.png",
-      "imageStyle": "portfolio",
-      "bio": "Chủ tịch VMAA, tổ chức nghề nghiệp đầu tiên của Việt Nam về M&A. Tổ trưởng Tổ Tư vấn kinh tế của Thủ tướng Chính phủ (bổ nhiệm cuối năm 2019). Phó Chủ nhiệm Ủy ban Kinh tế của Quốc hội (Khóa XIII, XIV)."
+      "forumRole": "Diễn giả · Phiên thảo luận 1",
+      "image": "assets/speakers/nguyen-duc-kien-20261123.webp",
+      "imageStyle": "editorial",
+      "bio": "Nguyên Tổ trưởng Tổ Tư vấn kinh tế của Thủ tướng Chính phủ. Với kinh nghiệm tư vấn chính sách và vai trò Phó Chủ tịch Điều hành VMAA, ông mang đến góc nhìn về tăng trưởng doanh nghiệp, kết nối nguồn lực và cơ hội M&A tại miền Trung."
     },
     {
-      "name": "Trần Sĩ Chương",
-      "title": "Chủ tịch Hội đồng Cố vấn",
-      "organization": "Hội Thành viên Độc lập HĐQT Doanh nghiệp Việt Nam (VNIDA)",
-      "forumRole": "Diễn giả",
-      "image": "assets/speakers/tran-si-chuong.png",
-      "imageStyle": "portfolio",
-      "bio": "Hơn 25 năm tư vấn kinh tế, chiến lược doanh nghiệp tại Hoa Kỳ và Việt Nam. Từng là cố vấn cấp cao cho Ủy ban Ngân hàng Quốc hội Hoa Kỳ. Đồng tác giả báo cáo WB/IFC (1996) về khu vực kinh tế tư nhân Việt Nam."
+      "name": "PGS.TS. Đặng Hữu Mẫn",
+      "title": "Trưởng phòng Đào tạo",
+      "organization": "Trường Đại học Kinh tế – Đại học Đà Nẵng",
+      "forumRole": "Diễn giả · Phiên thảo luận 1",
+      "image": "assets/speakers/dang-huu-man-20261123.webp",
+      "imageStyle": "editorial",
+      "bio": "Tiến sĩ Tài chính, Đại học La Trobe (Úc). Chủ nhiệm các đề tài cấp Nhà nước và cấp Bộ về quyết định tài chính, thâu tóm công ty, sáp nhập và mua lại, cùng rủi ro chính sách trong thị trường M&A Việt Nam. Nguyên Trưởng phòng Khoa học và Hợp tác Quốc tế của Trường."
     },
     {
-      "name": "Đặng Đình Đức",
-      "title": "Phó Chủ tịch Thường trực Cơ quan điều hành",
-      "organization": "Trung tâm tài chính quốc tế Việt Nam tại TP. Đà Nẵng (VIFC-DN)",
-      "forumRole": "Diễn giả",
-      "image": "assets/speakers/dang-dinh-duc.png",
-      "imageStyle": "portfolio",
-      "bio": "Tham gia điều hành VIFC-DN từ khi ra mắt bộ máy điều hành. Nguyên Phó Giám đốc Sở Tài chính TP. Đà Nẵng. Nguyên Viện trưởng Viện Nghiên cứu Phát triển KT–XH Đà Nẵng."
-    },
-    {
-      "name": "Nguyễn Mạnh Hùng",
-      "title": "Chủ tịch",
-      "organization": "Hiệp hội Doanh nhân Khởi nghiệp Việt Nam – Nhật Bản",
-      "forumRole": "Diễn giả",
-      "image": "assets/speakers/nguyen-manh-hung.png",
-      "imageStyle": "portfolio",
-      "bio": "Thạc sĩ Đại học Khoa học Kỹ thuật Toyohashi, Nhật Bản. Giám đốc vận hành (COO) NewIT Inc. (Nhật Bản). Giám đốc điều hành (CEO) VJPlus Inc. (Nhật Bản)."
+      "name": "Bình Lê Vandekerckove",
+      "title": "Tổng Giám đốc, Trưởng bộ phận Tư vấn",
+      "organization": "ASART Deal Advisory",
+      "forumRole": "Diễn giả · Phiên thảo luận 2",
+      "image": "assets/speakers/binh-le-vandekerckove-20261123.webp",
+      "imageStyle": "editorial",
+      "bio": "Hơn 15 năm kinh nghiệm tư vấn chiến lược và M&A; từng làm việc tại một trong bốn hãng tư vấn lớn nhất thế giới. Sáng lập và dẫn dắt ASART từ năm 2017, tập trung vào tư vấn thương vụ, chiến lược và tài chính doanh nghiệp. Thạc sĩ Quản trị Kinh doanh, Đại học Indiana (Hoa Kỳ)."
     }
   ],
   "partners": [
     {
-      "name": "DISSC",
-      "tier": "strategic",
-      "logo": "assets/partners/dissc.webp"
+      "name": "IPC M&A Vietnam",
+      "tier": "coorganizer",
+      "logo": "assets/partners/ipc-ma-vietnam-20261123.webp"
     },
     {
-      "name": "Diễn đàn Doanh nghiệp",
+      "name": "Ban M&A Bất động sản – VMAA",
+      "tier": "coorganizer",
+      "logo": "assets/partners/vmaa-real-estate-20261123.webp"
+    },
+    {
+      "name": "DNIC – Trung tâm Đổi mới sáng tạo Đà Nẵng",
       "tier": "strategic",
-      "logo": "assets/partners/dien-dan-doanh-nghiep.webp"
+      "logo": "assets/partners/dnic-20261123.webp"
+    },
+    {
+      "name": "Hội Doanh nhân trẻ Đà Nẵng (YBA Đà Nẵng)",
+      "tier": "strategic",
+      "logo": "assets/partners/yba-da-nang-20261123.webp"
     },
     {
       "name": "JCI Việt Nam",
       "tier": "strategic",
-      "logo": "assets/partners/jci-vietnam.webp"
-    },
-    {
-      "name": "GoTek",
-      "tier": "companion",
-      "logo": "assets/partners/gotek.webp"
-    },
-    {
-      "name": "D2 Events",
-      "tier": "companion",
-      "logo": "assets/partners/d2-events.webp"
-    },
-    {
-      "name": "DNES — Vườn ươm doanh nghiệp Đà Nẵng",
-      "tier": "companion",
-      "logo": "assets/partners/dnes.webp"
-    },
-    {
-      "name": "WD Capital",
-      "tier": "companion",
-      "logo": "assets/partners/wd-capital.webp"
-    },
-    {
-      "name": "Ascentium",
-      "tier": "companion",
-      "logo": "assets/partners/ascentium.webp"
-    },
-    {
-      "name": "JCI Hội An",
-      "tier": "companion",
-      "logo": "assets/partners/jci-hoi-an.webp"
-    },
-    {
-      "name": "IPC M&A Vietnam",
-      "tier": "companion",
-      "logo": "assets/partners/ipc-ma-vietnam.webp"
+      "logo": "assets/partners/jci-vietnam-20261123.webp"
     },
     {
       "name": "AnNam Partners",
       "tier": "companion",
-      "logo": "assets/partners/annam-partners.webp"
+      "logo": "assets/partners/annam-partners-20261123.webp",
+      "featured": true
+    },
+    {
+      "name": "WD Capital",
+      "tier": "companion",
+      "logo": "assets/partners/wd-capital-20261123.webp",
+      "featured": true
+    },
+    {
+      "name": "Ascentium",
+      "tier": "companion",
+      "logo": "assets/partners/ascentium-20261123.webp",
+      "featured": true
+    },
+    {
+      "name": "ASART Deal Advisory",
+      "tier": "companion",
+      "logo": "assets/partners/asart-20261123.webp",
+      "featured": true
     },
     {
       "name": "CBRE",
       "tier": "companion",
-      "logo": "assets/partners/cbre.webp"
+      "logo": "assets/partners/cbre-20261123.webp",
+      "featured": true
+    },
+    {
+      "name": "SIYB Việt Nam",
+      "tier": "companion",
+      "logo": "assets/partners/siyb-20261123.webp"
+    },
+    {
+      "name": "Hiệp hội Doanh nghiệp nhỏ và vừa TP. Đà Nẵng (DANASME)",
+      "tier": "companion",
+      "logo": "assets/partners/danasme-20261123.webp"
+    },
+    {
+      "name": "Trung tâm tài chính quốc tế Việt Nam tại TP. Đà Nẵng (VIFC-DN)",
+      "tier": "companion",
+      "logo": "assets/partners/vifc-dn-20261123.webp"
+    },
+    {
+      "name": "DNES — Vườn ươm doanh nghiệp Đà Nẵng",
+      "tier": "companion",
+      "logo": "assets/partners/dnes-20261123.webp"
+    },
+    {
+      "name": "Startup Vietnam Foundation (SVF)",
+      "tier": "companion",
+      "logo": "assets/partners/svf-20261123.webp"
+    },
+    {
+      "name": "JCI Hội An",
+      "tier": "companion",
+      "logo": "assets/partners/jci-hoi-an-20261123.webp"
+    },
+    {
+      "name": "Nice Nest",
+      "tier": "sponsor",
+      "logo": "assets/partners/nice-nest-20261123.webp"
+    },
+    {
+      "name": "SCTV",
+      "tier": "sponsor",
+      "logo": "assets/partners/sctv-20261123.webp"
     },
     {
       "name": "Satori",
-      "tier": "companion",
-      "logo": "assets/partners/satori.webp"
+      "tier": "sponsor",
+      "logo": "assets/partners/satori-20261123.webp"
+    },
+    {
+      "name": "GoTek",
+      "tier": "sponsor",
+      "logo": "assets/partners/gotek-20261123.webp"
+    },
+    {
+      "name": "D2 Events",
+      "tier": "sponsor",
+      "logo": "assets/partners/d2-events-20261123.webp"
     }
   ],
   "tickets": {
