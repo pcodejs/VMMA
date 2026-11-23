@@ -1266,7 +1266,7 @@ details[open] > summary > .disclosure-mark::after {
   margin-top: 8px;
   border-top: 1px solid var(--border);
 }
-#main .portfolio-speakers .speaker-list-confirmed .speaker-role { margin: 0; font-size: 13px; line-height: 1.6; letter-spacing: 0; }
+#main .portfolio-speakers .speaker-list-confirmed .speaker-role { margin: 0; font-size: 13px; line-height: 1.6; letter-spacing: 0; text-wrap: balance; }
 #main .portfolio-speakers .speaker-list-confirmed .speaker-footer button {
   width: auto;
   min-height: 44px;
