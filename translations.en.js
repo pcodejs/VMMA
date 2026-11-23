@@ -391,6 +391,8 @@ window.VMAA_EN = {
   "Bước 3 / 4 · Vé tham dự": "Step 3 of 4 · Attendance tickets",
   "Bước 4 / 4 · Xác nhận đăng ký": "Step 4 of 4 · Registration confirmation",
   "Ban Tổ chức đã công bố 4 diễn giả chính thức. Thông tin và hình ảnh được giới thiệu tại mục": "The organisers have announced four confirmed speakers. Their profiles and photographs are available under",
+  "Xem 6 mức đồng hành": "Explore all 6 sponsorship levels",
+  "Chọn từng mục để khám phá": "Select an item to explore",
   "Giám đốc Điều hành, Trưởng Bộ phận Định giá, Nghiên cứu & Tư vấn": "Executive Director, Head of Valuation, Research & Consulting",
   "CBRE Việt Nam": "CBRE Vietnam",
   "Hội viên RICS (MRICS), chuyên về đầu tư tài chính bất động sản. Phụ trách Nghiên cứu, Tư vấn phát triển, Khách sạn và Thẩm định giá. Từng quản lý dự án đầu tư xây dựng tại Feikema B.V. (Hà Lan).": "A Member of the Royal Institution of Chartered Surveyors (MRICS), specialising in real estate finance and investment. Oversees research, development consulting, hospitality and valuation. Previously managed construction investment projects at Feikema B.V. in the Netherlands.",

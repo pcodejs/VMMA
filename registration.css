@@ -317,3 +317,22 @@ details[data-disclosure-expanded="false"] > summary > .disclosure-mark::after { 
   .registration-dialog .button:not(:disabled):hover,
   .hero-register:hover { transform: none; }
 }
+
+/* Field groups share the same rhythm as the surrounding reading layout. */
+.registration-dialog .registration-group legend,
+.registration-dialog .registration-sessions legend { font-size: 17px; line-height: 1.6; }
+.registration-dialog .registration-sessions { margin-top: 28px; }
+.registration-dialog .registration-choice { padding-block: 12px; }
+.registration-dialog .registration-choice:hover { color: var(--lavender); }
+.registration-dialog .registration-choice:has(:checked) { background: #c2b9ff09; }
+.registration-dialog .registration-field > span { line-height: 1.6; }
+.registration-dialog .registration-fee-note > p { font-weight: 400; color: var(--registration-secondary); }
+.registration-dialog .registration-fee-note > p:first-child { font-weight: 600; color: var(--text); }
+.registration-dialog .registration-progress { column-gap: 16px; }
+@media(max-width:600px) {
+  .registration-dialog .registration-group legend,
+  .registration-dialog .registration-sessions legend { font-size: 16px; }
+  .registration-dialog .registration-toolbar { padding-inline: 16px; }
+  .registration-dialog .registration-progress { column-gap: 8px; }
+  .registration-dialog .registration-actions .button { min-height: 48px; }
+}

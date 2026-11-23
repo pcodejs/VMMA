@@ -110,14 +110,13 @@
           <span>— <time datetime="2026-12-13T${escape(row.end)}:00+07:00">${escape(row.end)}</time></span>
         </div>
         <div class="agenda-session">
-          <span class="micro">${[...new Set([row.kind, row.format].filter(Boolean))].map(escape).join(' · ')}</span>
           <h3>${escape(row.title)}</h3>
           ${row.detail ? `<p class="agenda-translation">${escape(row.detail)}</p>` : ''}
           ${row.objectives?.length ? `
             <details class="agenda-objectives">
-              <summary>Xem mục tiêu phiên</summary>
+              <summary><span class="agenda-format">${[...new Set([row.kind, row.format].filter(Boolean))].map(escape).join(' · ')}</span><span class="agenda-detail-label">Xem mục tiêu phiên</span></summary>
               <ul>${row.objectives.map(objective => `<li>${escape(objective)}</li>`).join('')}</ul>
-            </details>` : ''}
+            </details>` : `<p class="agenda-format">${[...new Set([row.kind, row.format].filter(Boolean))].map(escape).join(' · ')}</p>`}
         </div>
       </article>`).join('');
   }
@@ -212,7 +211,7 @@
     content.speakers.forEach((speaker, index) => {
       const card = document.createElement('article'); card.className = 'speaker-card';
       const image = safeImageUrl(speaker.image);
-      card.innerHTML = `<div class="speaker-portrait${speaker.imageStyle === 'editorial' ? ' editorial-portrait' : speaker.imageStyle === 'portfolio' ? ' portfolio-portrait' : speaker.imageStyle === 'framed' ? ' framed' : ''}">${image ? `<img src="${escape(image)}" alt="Chân dung ${escape(speaker.name)}" width="480" height="600" loading="lazy" decoding="async">` : ''}</div><div class="speaker-copy"><h3>${escape(speaker.name)}</h3><div class="speaker-meta"><p class="speaker-title">${escape(speaker.title)}</p><p class="speaker-organization">${escape(speaker.organization)}</p></div><span class="speaker-role">${escape(speaker.forumRole || 'Vai trò đang cập nhật')}${content.speakersStatus === 'draft' ? ' · Dự kiến' : ''}</span><p class="speaker-bio">${escape(speaker.bio || 'Tiểu sử đang được cập nhật.')}</p><button aria-label="Xem hồ sơ ${escape(speaker.name)}" aria-haspopup="dialog">Xem hồ sơ <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div>`;
+      card.innerHTML = `<div class="speaker-portrait${speaker.imageStyle === 'editorial' ? ' editorial-portrait' : speaker.imageStyle === 'portfolio' ? ' portfolio-portrait' : speaker.imageStyle === 'framed' ? ' framed' : ''}">${image ? `<img src="${escape(image)}" alt="Chân dung ${escape(speaker.name)}" width="640" height="800" loading="lazy" decoding="async">` : ''}</div><div class="speaker-heading"><h3>${escape(speaker.name)}</h3><p class="speaker-title">${escape(speaker.title)}</p></div><p class="speaker-organization">${escape(speaker.organization)}</p><div class="speaker-copy speaker-footer"><span class="speaker-role">${escape(speaker.forumRole || 'Vai trò đang cập nhật')}${content.speakersStatus === 'draft' ? ' · Dự kiến' : ''}</span><button aria-label="Xem hồ sơ ${escape(speaker.name)}" aria-haspopup="dialog">Xem hồ sơ <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></div>`;
       card.querySelector('button').addEventListener('click',() => openInfo('speaker',speaker)); $('#speaker-list').append(card);
     });
   }

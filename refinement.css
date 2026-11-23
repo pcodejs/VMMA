@@ -1179,3 +1179,287 @@ details[open] > summary > .disclosure-mark::after {
   #main .portfolio-speakers .speaker-portrait.editorial-portrait { padding: 20px 0 20px 16px; }
   #main .portfolio-speakers .speaker-portrait.editorial-portrait img { width: 88px; height: 110px; }
 }
+
+/* Shared layout rhythm: preserve the event artwork, make every reading column usable. */
+:root {
+  --page-gutter: 40px;
+  --section-space: clamp(56px, 6vw, 88px);
+  --reading-secondary: #bcc5dc;
+}
+#main .content-section { padding-block: var(--section-space); }
+#main .content-section h2 { line-height: 1.3; text-wrap: balance; }
+#main .content-section .section-heading { align-items: start; gap: 32px 56px; margin-bottom: 32px; }
+#main .content-section .section-heading > p,
+#main .portfolio-context-copy p,
+#main .forum-objectives p,
+#main .portfolio-audience .audience-grid p,
+#main .partners .partner-benefits p {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--reading-secondary);
+  text-wrap: pretty;
+}
+#main .content-section .micro { font-size: 12px; line-height: 1.6; letter-spacing: .04em; color: var(--reading-secondary); }
+.site-header .header-edition { font-size: 11px; line-height: 1.6; letter-spacing: .08em; }
+.hero-centered .hero-bottom > span,
+.hero-centered .hero-bottom > a { font-size: 12px; line-height: 1.6; letter-spacing: .08em; }
+.hero-centered .hero-bottom > a { min-height: 44px; }
+.button-primary,
+.button-primary:hover { box-shadow: none; }
+#main .overview .delegate-number > span { letter-spacing: -.035em; }
+#main .overview .overview-context { margin-top: 40px; padding-top: 32px; }
+#main .forum-objectives { gap: 24px 32px; margin-top: 32px; }
+
+/* A profile has a portrait, a name/title group, a full organisation and one action row. */
+#main .portfolio-speakers .speaker-list-confirmed > .speaker-card {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 'portrait heading' 'portrait organisation' 'footer footer';
+  gap: 12px 24px;
+  align-items: start;
+  padding: 24px;
+}
+#main .portfolio-speakers .speaker-list-confirmed .speaker-portrait {
+  grid-area: portrait;
+  width: 128px;
+  height: 160px;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 4 / 5;
+  border: 0;
+  background: #dee5ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#main .portfolio-speakers .speaker-list-confirmed .speaker-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  margin: 0;
+  object-fit: cover;
+  filter: none;
+}
+#main .portfolio-speakers .speaker-heading { grid-area: heading; min-width: 0; }
+#main .portfolio-speakers .speaker-list-confirmed h3 { margin: 0; font-size: 22px; line-height: 1.4; font-weight: 550; text-wrap: pretty; }
+#main .portfolio-speakers .speaker-list-confirmed .speaker-title { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #e0e4f2; }
+#main .portfolio-speakers .speaker-list-confirmed .speaker-organization {
+  grid-area: organisation;
+  min-height: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--reading-secondary);
+  text-wrap: pretty;
+}
+#main .portfolio-speakers .speaker-list-confirmed .speaker-footer {
+  grid-area: footer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: auto;
+  padding: 12px 0 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+#main .portfolio-speakers .speaker-list-confirmed .speaker-role { margin: 0; font-size: 13px; line-height: 1.6; letter-spacing: 0; }
+#main .portfolio-speakers .speaker-list-confirmed .speaker-footer button {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+#main .portfolio-speakers .speaker-list-confirmed .speaker-footer .action-icon { width: 28px; height: 28px; flex-basis: 28px; }
+
+/* Programme times remain one rail; formats sit next to the session they describe. */
+#main .agenda .agenda-intro h2 { margin-top: 0; }
+#main .agenda .agenda-row { padding-block: 24px; }
+#main .agenda .agenda-session h3 { margin-top: 0; }
+#main .agenda .agenda-format { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--lavender); }
+#main .agenda .agenda-objectives > summary { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; padding-block: 8px; }
+#main .agenda .agenda-objectives ul { font-size: 15px; line-height: 1.75; }
+#main .agenda .agenda-toolbar { gap: 16px; }
+#main .agenda .calendar-text { min-height: 44px; font-size: 14px; }
+#main .agenda .agenda-filters button { min-height: 44px; font-size: 14px; }
+
+/* Audience tags describe categories; they are not fake buttons. */
+#main .portfolio-audience .audience-card-heading,
+#main .partners .partner-card-top { display: none; }
+#main .portfolio-audience .audience-grid article { grid-row: auto; grid-template-rows: auto auto 1fr; padding-block: 24px; }
+#main .portfolio-audience .audience-grid h3 { min-block-size: 0; margin: 0; font-size: 22px; line-height: 1.45; text-wrap: pretty; }
+#main .portfolio-audience .audience-grid p { margin: 10px 0 14px; }
+#main .portfolio-audience .audience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-self: end;
+  gap: 6px 14px;
+  grid-template-rows: none;
+  border: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+#main .portfolio-audience .audience-tags li { display: list-item; list-style: none; min-height: 0; padding: 0; border: 0; background: none; text-align: left; font-size: 13px; line-height: 1.7; color: var(--lavender); }
+#main .portfolio-audience .audience-regions { margin-top: 24px; padding-top: 24px; }
+#main .portfolio-audience .audience-regions p { font-size: 15px; line-height: 1.8; }
+#main .takeaways.takeaways-interactive .section-heading h2 { padding-left: 0; }
+#main .takeaways.takeaways-interactive .takeaway-item,
+#main .takeaways.takeaways-interactive .takeaway-item:last-child { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 22px 0; }
+#main .takeaways.takeaways-interactive .takeaway-item p,
+#main .takeaways.takeaways-interactive .takeaway-item:last-child p { grid-column: 1; font-size: 16px; line-height: 1.75; }
+#main .takeaways.takeaways-interactive .takeaway-item h3 { font-size: 22px; line-height: 1.5; }
+#main .takeaways.takeaways-interactive .takeaway-preview-meta { font-size: 12px; line-height: 1.7; letter-spacing: .04em; }
+
+/* The sponsor wall stays visible; commercial detail expands without blocking tickets. */
+#main .partners .organizer-row { padding-top: 8px; }
+#main .partners .organizer-row .micro { font-size: 13px; letter-spacing: .04em; }
+.sponsorship-offers { border-block: 1px solid var(--border); margin-top: 24px; }
+.sponsorship-offers > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding-block: 16px; font-size: 17px; line-height: 1.6; color: var(--lavender); cursor: pointer; }
+.sponsorship-offers .sponsorship-tiers { margin-top: 16px; }
+.sponsorship-offers .sponsorship-comparison { margin-bottom: 24px; }
+.sponsorship-offers > summary:focus-visible,
+#main .faq-section .faq-item > summary:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px; }
+#main .partners .communication-grid .micro,
+#main .partners .media-partners-note .micro { font-size: 12px; line-height: 1.6; letter-spacing: .04em; }
+#main .partners .communication-grid ul { font-size: 16px; line-height: 1.75; }
+#main .partners .communication-grid h4 { margin-block: 0 16px; }
+#main .partners .communication-grid article > .micro { display: block; margin-bottom: 8px; }
+#main .registration .registration-layout { gap: 48px; }
+#main .registration .ticket-panel { border-radius: 12px; }
+#main .registration .ticket-panel .ticket-fineprint,
+#main .registration .ticket-panel .ticket-exclusion { font-size: 14px; line-height: 1.7; }
+.contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }
+.contact-card { padding: 28px; }
+.contact-card > .micro,
+.contact-phone .micro { font-size: 12px; line-height: 1.6; letter-spacing: .04em; }
+.contact-card h3 { margin-top: 12px; font-size: 28px; }
+.contact-steps li { grid-template-columns: 28px minmax(0, 1fr); gap: 16px; padding-block: 20px; }
+.contact-steps p { margin: 0; font-size: 16px; line-height: 1.75; }
+.contact-phone { margin-top: 20px; padding-top: 20px; }
+.contact-email { min-height: 44px; display: flex; align-items: center; font-size: 16px; }
+
+/* Answers remain complete, with keyboard-accessible native disclosures. */
+#main .faq-section .faq-list { display: block; }
+#main .faq-section .faq-item { display: block; padding: 0; border-top: 1px solid var(--border); }
+#main .faq-section .faq-item:last-child { border-bottom: 1px solid var(--border); }
+#main .faq-section .faq-item > summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 72px; padding-block: 20px; cursor: pointer; }
+#main .faq-section .faq-item h3 { margin: 0; font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+#main .faq-section .faq-answer { max-width: 72ch; padding-bottom: 24px; }
+#main .faq-section .faq-answer p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--reading-secondary); }
+#main .faq-section .faq-heading h2 { margin: 0; }
+.footer-main p { font-size: 14px; line-height: 1.8; letter-spacing: .02em; }
+.footer-bottom,
+.footer-bottom > span:last-child { font-size: 13px; line-height: 1.7; letter-spacing: .02em; }
+
+/* Speaker profile: a persistent close control and readable metadata. */
+dialog#info-dialog { width: min(800px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border-radius: 12px; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 80px; scrollbar-width: thin; scrollbar-color: #7e8cb4 #11172f; }
+.info-dialog-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 24px; background: #121830; border-bottom: 1px solid var(--border); }
+.info-dialog-toolbar p { margin: 0; font-size: 13px; color: var(--reading-secondary); }
+#info-dialog .info-dialog-toolbar .dialog-close { position: static; display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border-radius: 6px; }
+.info-dialog-toolbar .dialog-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.info-dialog-body { padding: 24px 32px 28px; }
+#info-dialog h2 { margin: 0; font-size: 28px; line-height: 1.4; text-wrap: pretty; }
+#info-dialog #dialog-description { margin: 8px 0 0; font-size: 14px; line-height: 1.7; }
+#info-dialog .dialog-speaker { grid-template-columns: 180px minmax(0, 1fr); gap: 28px; margin-top: 24px; }
+#info-dialog .dialog-portrait { width: 180px; height: 225px; margin: 0; }
+#info-dialog .dialog-speaker-copy dt { font-size: 13px; line-height: 1.6; margin-bottom: 4px; }
+#info-dialog .dialog-speaker-copy dd,
+#info-dialog .dialog-speaker-copy p { font-size: 15px; line-height: 1.75; }
+#info-dialog .dialog-speaker-copy h3 { font-size: 17px; margin-top: 24px; }
+#info-dialog .dialog-dismiss { min-height: 44px; font-size: 14px; }
+
+@media(max-width: 960px) {
+  :root { --page-gutter: 28px; }
+  .site-header .main-nav a { font-size: 15px; }
+  #main .content-section .section-heading { gap: 20px 32px; }
+  .contact-layout { gap: 28px; }
+}
+@media(max-width: 720px) {
+  :root { --page-gutter: 20px; --section-space: 56px; }
+  #main .content-section h2,
+  #main .contact-section h2,
+  #main .takeaways.takeaways-interactive .section-heading h2 { font-size: 29px; line-height: 1.35; letter-spacing: -.02em; }
+  #main .content-section .section-heading { gap: 18px; margin-bottom: 28px; }
+  #main .content-section .section-heading > p { line-height: 1.75; }
+  #main .overview .delegate-number h2 { font-size: 15px; letter-spacing: .04em; }
+  #main .overview .overview-copy > p { font-size: 20px; line-height: 1.65; }
+  #main .overview .overview-context { margin-top: 28px; padding-top: 28px; }
+  #main .forum-objectives { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  #main .forum-objectives h3 { font-size: 17px; line-height: 1.5; }
+  #main .forum-objectives p { font-size: 14px; line-height: 1.75; }
+  #main .portfolio-speakers .speaker-list-confirmed { gap: 16px; }
+  #main .portfolio-speakers .speaker-list-confirmed > .speaker-card { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: 'portrait heading' 'organisation organisation' 'footer footer'; gap: 16px; padding: 20px; }
+  #main .portfolio-speakers .speaker-list-confirmed .speaker-portrait { width: 88px; height: 110px; }
+  #main .portfolio-speakers .speaker-list-confirmed h3 { font-size: 20px; line-height: 1.4; }
+  #main .portfolio-speakers .speaker-list-confirmed .speaker-title { font-size: 14px; }
+  #main .portfolio-speakers .speaker-list-confirmed .speaker-footer { gap: 12px; margin-top: 0; }
+  #main .portfolio-speakers .speaker-list-confirmed .speaker-footer button { font-size: 13px; gap: 8px; }
+  #main .agenda .agenda-intro { gap: 20px; }
+  #main .agenda .agenda-row,
+  #main .agenda .agenda-row.featured { padding-block: 20px; gap: 10px; }
+  #main .agenda .agenda-row h3,
+  #main .agenda .agenda-row.connection h3 { font-size: 18px; line-height: 1.5; }
+  #main .portfolio-audience .audience-grid { gap: 0; }
+  #main .portfolio-audience .audience-grid article { grid-row: auto; grid-template-rows: auto auto auto; padding-block: 22px; }
+  #main .portfolio-audience .audience-grid h3 { font-size: 21px; }
+  #main .portfolio-audience .audience-grid p { margin: 8px 0 12px; }
+  #main .takeaways.takeaways-interactive .takeaway-item h3 { font-size: 21px; line-height: 1.5; }
+  #main .takeaways.takeaways-interactive .takeaway-item,
+  #main .takeaways.takeaways-interactive .takeaway-item:last-child { padding-block: 22px; }
+  #main .registration .registration-layout { gap: 28px; }
+  #main .registration h2 { font-size: 34px; }
+  #main .registration .registration-dinner,
+  #main .registration .registration-contact,
+  #main .registration .ticket-location { display: none; }
+  #main .registration .registration-layout > div > p { font-size: 16px; line-height: 1.75; }
+  #main .registration .registration-venue { margin-top: 20px; }
+  #main .registration .ticket-panel { padding: 24px; }
+  .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .contact-card { padding: 24px; }
+  #main .faq-section .faq-item h3 { font-size: 17px; }
+  #main .faq-section .faq-item > summary { gap: 20px; padding-block: 18px; }
+  .site-header { padding-inline: 16px; gap: 8px; }
+  .site-header .brand,
+  .site-header.is-scrolled .brand { width: 88px; }
+  .site-header .language-switch { width: 88px; }
+  .site-header .header-registration { font-size: 13px; padding-inline: 12px; }
+  .header-registration-full { display: none; }
+  .header-registration-short { display: inline; }
+  .footer-main p { font-size: 13px; line-height: 1.8; }
+  #info-dialog .info-dialog-body { padding: 20px; }
+  #info-dialog h2 { font-size: 25px; }
+  #info-dialog .dialog-speaker { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #info-dialog .dialog-portrait { width: 144px; height: 180px; margin-inline: auto; }
+}
+@media(max-width: 359px) {
+  :root { --page-gutter: 16px; }
+  .site-header { padding-inline: 12px; gap: 6px; }
+  .site-header .brand,
+  .site-header.is-scrolled .brand { width: 72px; }
+  .site-header .language-switch { width: 80px; }
+  .site-header .header-registration { padding-inline: 8px; font-size: 12px; }
+  .site-header .menu-toggle { width: 40px; }
+  #main .portfolio-speakers .speaker-list-confirmed > .speaker-card { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 18px; }
+  #main .portfolio-speakers .speaker-list-confirmed .speaker-portrait { width: 72px; height: 90px; }
+  #main .portfolio-speakers .speaker-list-confirmed h3 { font-size: 18px; }
+  #main .forum-objectives { grid-template-columns: minmax(0, 1fr); }
+}
+
+#main .agenda .agenda-objectives > summary { display: flex; justify-content: space-between; gap: 16px; width: 100%; }
+#main .agenda .agenda-objectives .agenda-format { flex: 1; min-width: 0; margin: 0; }
+#main .agenda .agenda-detail-label { max-width: 55%; font-size: 13px; line-height: 1.6; text-align: right; text-decoration: underline; text-underline-offset: 4px; }
+
+#main .agenda .agenda-objectives > summary { border: 0; }
+#main .partners .communication-grid h4 { margin-bottom: 8px; }
+#main .partners .communication-grid article > .micro { margin-bottom: 16px; }

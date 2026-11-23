@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-23T03:53:03.542Z",
+        "reason": "Agent: preserve the existing self-hosted Montserrat identity while refining layout; current rendered headings and body use this family consistently"
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "files": [
+          "registration.css"
+        ],
+        "createdAt": "2026-11-23T03:53:03.627Z",
+        "reason": "Agent: native form options deliberately inherit the same existing Montserrat family as the rest of the form"
+      }
+    ]
+  }
+}
