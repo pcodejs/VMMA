@@ -22,7 +22,7 @@ window.VMAA_CONTENT = {
       "title": "Giám đốc Điều hành",
       "organization": "CBRE Việt Nam",
       "forumRole": "Opening Keynote",
-      "image": "assets/speakers/duong-thuy-dung-20261123.webp",
+      "image": "assets/speakers/duong-thuy-dung-studio-20261123.webp",
       "imageStyle": "editorial",
       "bio": "Hơn 20 năm kinh nghiệm trong thị trường bất động sản và đầu tư tại Việt Nam. Phụ trách các mảng Định giá, Nghiên cứu và Tư vấn tại CBRE Việt Nam. Hội viên RICS (MRICS), chuyên về tài chính và đầu tư bất động sản."
     },
@@ -31,7 +31,7 @@ window.VMAA_CONTENT = {
       "title": "Chuyên gia kinh tế · Phó Chủ tịch Điều hành",
       "organization": "Hiệp hội Mua bán và Sáp nhập Doanh nghiệp Việt Nam (VMAA)",
       "forumRole": "Diễn giả · Phiên thảo luận 1",
-      "image": "assets/speakers/nguyen-duc-kien-20261123.webp",
+      "image": "assets/speakers/nguyen-duc-kien-studio-20261123.webp",
       "imageStyle": "editorial",
       "bio": "Nguyên Tổ trưởng Tổ Tư vấn kinh tế của Thủ tướng Chính phủ. Với kinh nghiệm tư vấn chính sách và vai trò Phó Chủ tịch Điều hành VMAA, ông mang đến góc nhìn về tăng trưởng doanh nghiệp, kết nối nguồn lực và cơ hội M&A tại miền Trung."
     },
@@ -40,7 +40,7 @@ window.VMAA_CONTENT = {
       "title": "Trưởng phòng Đào tạo",
       "organization": "Trường Đại học Kinh tế – Đại học Đà Nẵng",
       "forumRole": "Diễn giả · Phiên thảo luận 1",
-      "image": "assets/speakers/dang-huu-man-20261123.webp",
+      "image": "assets/speakers/dang-huu-man-studio-20261123.webp",
       "imageStyle": "editorial",
       "bio": "Tiến sĩ Tài chính, Đại học La Trobe (Úc). Chủ nhiệm các đề tài cấp Nhà nước và cấp Bộ về quyết định tài chính, thâu tóm công ty, sáp nhập và mua lại, cùng rủi ro chính sách trong thị trường M&A Việt Nam. Nguyên Trưởng phòng Khoa học và Hợp tác Quốc tế của Trường."
     },
@@ -49,7 +49,7 @@ window.VMAA_CONTENT = {
       "title": "Tổng Giám đốc, Trưởng bộ phận Tư vấn",
       "organization": "ASART Deal Advisory",
       "forumRole": "Diễn giả · Phiên thảo luận 2",
-      "image": "assets/speakers/binh-le-vandekerckove-20261123.webp",
+      "image": "assets/speakers/binh-le-vandekerckove-studio-20261123.webp",
       "imageStyle": "editorial",
       "bio": "Hơn 15 năm kinh nghiệm tư vấn chiến lược và M&A; từng làm việc tại một trong bốn hãng tư vấn lớn nhất thế giới. Sáng lập và dẫn dắt ASART từ năm 2017, tập trung vào tư vấn thương vụ, chiến lược và tài chính doanh nghiệp. Thạc sĩ Quản trị Kinh doanh, Đại học Indiana (Hoa Kỳ)."
     }
