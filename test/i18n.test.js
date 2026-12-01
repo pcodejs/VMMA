@@ -31,7 +31,7 @@ function runtime({ url = 'https://example.com/forum', saved, blockedStorage = fa
 test('all canonical Lark choices have English labels without changing submitted values', () => {
   const before = JSON.stringify(config);
   const { api } = runtime({ saved: 'en' });
-  const values = [...config.companySizes, ...config.stages, ...config.industries, ...config.connections, ...config.quantities, ...config.privacyConsents, ...Object.values(config.paymentLabels)];
+  const values = [...config.programs.map(choice => choice.value.trim()), ...config.invoiceTypes, ...config.companySizes, ...config.stages, ...config.industries, ...config.connections, ...config.quantities, ...config.privacyConsents, ...Object.values(config.paymentLabels)];
   for (const value of values) {
     assert.ok(dictionary[value], value);
     assert.notEqual(api.t(value), value, value);

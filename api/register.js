@@ -11,6 +11,7 @@ module.exports = async function register(req, res) {
     const context = await getLarkContext({ refreshFields: true });
     const fields = recordFields(data, context.fields);
     if (data.amount > 0) fields[context.receiptField.field_name] = [{ file_token: receiptToken(body.receiptHandle, body.requestId, data) }];
+    if (body.portraitHandle) fields[context.portraitField.field_name] = [{ file_token: receiptToken(body.portraitHandle, body.requestId, data, 'portrait') }];
     const query = new URLSearchParams({ client_token: body.requestId });
     const result = await larkRequest(`${context.tablePath}/records?${query}`, {
       method: 'POST', headers: context.headers,

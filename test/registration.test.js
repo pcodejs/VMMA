@@ -24,7 +24,7 @@ function attendee(overrides = {}) {
     name: 'Nguyễn Văn Kiểm Thử', phone: '0900000000', email: 'test@example.com',
     company: 'Doanh nghiệp kiểm thử', title: 'Giám đốc',
     companySize: config.companySizes[0], stage: config.stages[1], industry: config.industries[3],
-    connections: [config.connections[0]], quantity: config.quantities[1], companions: 'Người kiểm thử thứ hai – Giám đốc', attendeeType: 'paid',
+    connections: [config.connections[0]], quantity: config.quantities[1], companions: 'Người kiểm thử thứ hai – Giám đốc', attendeeType: 'paid', program: config.programs[0].value, invoiceType: 'Không',
     inviteCode: '', privacyConsent: config.privacyConsents[0], requestId, ...overrides
   };
 }
@@ -38,7 +38,7 @@ beforeEach(() => {
   schema = Object.entries(config.fieldIds).map(([key, id]) => ({ field_id: id, field_name: key, type: key === 'connections' ? 4 : 1 }));
   const choicesByField = {
     companySize: config.companySizes, stage: config.stages, industry: config.industries,
-    connections: config.connections, quantity: config.quantities,
+    connections: config.connections, quantity: config.quantities, program: config.programs.map(choice => choice.value), invoiceType: config.invoiceTypes,
     payment: Object.values(config.paymentLabels), privacyConsent: config.privacyConsents
   };
   for (const [key, choices] of Object.entries(choicesByField)) {
@@ -47,12 +47,15 @@ beforeEach(() => {
     field.property = { options: choices.map(name => ({ name })) };
   }
   schema.push({ field_id: config.receiptFieldId, field_name: receiptFieldName, type: 17 });
+  schema.push({ field_id: config.portraitFieldId, field_name: 'Ảnh cá nhân', type: 17 });
   envNames.forEach(key => { process.env[key] = 'test_value'; });
-  for (const name of ['../lib/registration', '../lib/receipt', '../api/payment', '../api/receipt', '../api/register']) delete require.cache[require.resolve(name)];
+  for (const name of ['../lib/registration', '../lib/receipt', '../api/payment', '../api/receipt', '../api/portrait', '../api/register']) delete require.cache[require.resolve(name)];
   global.fetch = async (url, options) => {
     if (url.startsWith('https://img.vietqr.io/')) {
       requests.push({ url, options });
-      return { ok: !rejectQR, text: async () => qrFixture };
+      const amount = new URL(url).searchParams.get('amount');
+      const fixture = amount === '598000' ? fs.readFileSync(path.join(__dirname, 'fixtures/vietqr-forum.svg'), 'utf8') : amount === '998000' ? fs.readFileSync(path.join(__dirname, 'fixtures/vietqr-dinner.svg'), 'utf8') : qrFixture;
+      return { ok: !rejectQR, text: async () => fixture };
     }
     const request = { url, options, body: typeof options.body === 'string' ? JSON.parse(options.body) : options.body };
     requests.push(request);
@@ -114,7 +117,7 @@ function fields(payload) {
 test('the rendered QR decodes to the exact MB account, ticket total and memo', async () => {
   const result = await invoke('payment', attendee({ amount: 1 }));
   assert.equal(result.status, 200);
-  assert.equal(result.data.amount, 1000000);
+  assert.equal(result.data.amount, 1398000);
   assert.equal(result.data.memo, 'Nguyen Van Kiem Thu 0900000000 SK1312');
   assert.deepEqual(result.data.bank, {
     bin: '970422', name: 'MB Bank - Sở Giao dịch 3', account: '088556868',
@@ -123,7 +126,7 @@ test('the rendered QR decodes to the exact MB account, ticket total and memo', a
   const apiURL = new URL(requests.find(request => request.url.startsWith('https://img.vietqr.io/')).url);
   assert.equal(apiURL.pathname, '/image/970422-088556868-qr_only.svg');
   assert.equal(apiURL.searchParams.get('addInfo'), result.data.memo);
-  assert.equal(apiURL.searchParams.get('amount'), '1000000');
+  assert.equal(apiURL.searchParams.get('amount'), '1398000');
   const png = PNG.sync.read(Buffer.from(result.data.qrDataURL.split(',')[1], 'base64'));
   const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
   assert.ok(decoded, 'QR image must be independently decodable');
@@ -140,7 +143,7 @@ test('the rendered QR decodes to the exact MB account, ticket total and memo', a
   assert.equal(fields(provider['01'])['00'], '970422');
   assert.equal(fields(provider['01'])['01'], '088556868');
   assert.equal(provider['02'], 'QRIBFTTA');
-  assert.equal(payload['54'], '1000000');
+  assert.equal(payload['54'], '1398000');
   assert.equal(fields(payload['62'])['08'], result.data.memo);
   assert.equal(result.headers['Cache-Control'], 'no-store');
   assert.equal(createdRecords.size, 0);
@@ -164,56 +167,99 @@ test('transfer memo uses the full name, phone and SK1312 within the VietQR limit
 
 test('all ticket quantities calculate on the server', () => {
   const { validateRegistration } = require('../lib/registration');
-  for (let i = 0; i < 5; i++) assert.equal(validateRegistration(attendee({ quantity: config.quantities[i], amount: 0 })).amount, (i + 1) * 500000);
+  for (let i = 0; i < 5; i++) assert.equal(validateRegistration(attendee({ quantity: config.quantities[i], amount: 0 })).amount, (i + 1) * 699000);
 });
 
-test('valid partner discount codes are normalized, priced and retained for Lark', async () => {
+test('all three programme prices reach an independently decoded QR and the exact Lark choice', async () => {
+  for (const [index, expected] of [[0, 1398000], [1, 598000], [2, 998000]]) {
+    const data = attendee({ program: config.programs[index].value, amount: 1, unitPrice: 1, inviteCode: 'WDC' });
+    const payment = await invoke('payment', data);
+    assert.equal(payment.status, 200);
+    assert.equal(payment.data.amount, expected);
+    const png = PNG.sync.read(Buffer.from(payment.data.qrDataURL.split(',')[1], 'base64'));
+    const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+    assert.ok(decoded);
+    assert.equal(fields(decoded.data)['54'], String(expected));
+    const { validateRegistration, recordFields } = require('../lib/registration');
+    const mapped = recordFields(validateRegistration(data), schema);
+    assert.equal(mapped.program, config.programs[index].value);
+    assert.equal(mapped.inviteCode, 'Mã đối tác: WDC · Đơn vị: WD Capital');
+  }
+  const { validateRegistration } = require('../lib/registration');
+  assert.throws(() => validateRegistration(attendee({ program: '' })), /chương trình/);
+  assert.throws(() => validateRegistration(attendee({ program: 'unrecognised', amount: 1 })), /chương trình/);
+});
+
+test('optional portraits save to their own attachment field and cannot replace a payment receipt', async () => {
+  const data = attendee({ attendeeType: 'guest' });
+  const png = PNG.sync.write(new PNG({ width: 2, height: 2 }));
+  const upload = await invoke('portrait', { ...data, portrait: { mime: 'image/png', base64: png.toString('base64') } });
+  assert.equal(upload.status, 200);
+  assert.equal(createdRecords.size, 0);
+  const submitted = await invoke('register', { ...data, portraitHandle: upload.data.portraitHandle });
+  assert.equal(submitted.status, 200);
+  assert.deepEqual(createdRecords.get(requestId)['Ảnh cá nhân'], [{ file_token: 'test_receipt_token' }]);
+  assert.equal(createdRecords.get(requestId)[receiptFieldName], undefined);
+  const { receiptToken } = require('../lib/receipt');
+  const { validateRegistration } = require('../lib/registration');
+  assert.throws(() => receiptToken(upload.data.portraitHandle, requestId, validateRegistration(data)), /biên lai/);
+  assert.throws(() => receiptToken(upload.data.portraitHandle, requestId, validateRegistration({ ...data, program: config.programs[1].value }), 'portrait'), /cá nhân/);
+});
+
+test('invoice preference is preserved in Lark and rejects unknown choices', async () => {
+  const { validateRegistration, recordFields } = require('../lib/registration');
+  for (const invoiceType of config.invoiceTypes) {
+    assert.equal(recordFields(validateRegistration(attendee({ invoiceType, invoiceTaxCode: '0110596988', invoiceName: 'Công ty kiểm thử', invoiceAddress: 'Địa chỉ kiểm thử' })), schema).invoiceType, invoiceType);
+  }
+  assert.throws(() => validateRegistration(attendee({ invoiceType: 'invalid' })), /hóa đơn VAT/);
+});
+
+test('valid partner codes record the referrer without changing the selected programme price', async () => {
   const { validateRegistration, recordFields } = require('../lib/registration');
   const data = validateRegistration(attendee({ inviteCode: '  Reforum  ' }));
-  assert.equal(data.amount, 798000);
-  assert.deepEqual(data.discount, { code: 'REFORUM', partner: 'Reforum', unitPrice: 399000 });
-  assert.match(data.inviteCode, /Mã giảm giá: REFORUM/);
+  assert.equal(data.amount, 1398000);
+  assert.deepEqual(data.discount, { code: 'REFORUM', partner: 'Reforum' });
+  assert.match(data.inviteCode, /Mã đối tác: REFORUM/);
   assert.match(recordFields(data, schema).inviteCode, /Reforum/);
   const payment = await invoke('payment', attendee({ inviteCode: 'VMAAVN' }));
   assert.equal(payment.status, 200);
-  assert.equal(payment.data.amount, 798000);
+  assert.equal(payment.data.amount, 1398000);
   assert.equal(payment.data.discount.partner, 'VMAA Việt Nam');
-  assert.equal(new URL(requests.find(request => request.url.startsWith('https://img.vietqr.io/')).url).searchParams.get('amount'), '798000');
+  assert.equal(new URL(requests.find(request => request.url.startsWith('https://img.vietqr.io/')).url).searchParams.get('amount'), '1398000');
   const result = await invoke('discount', { code: 'vmaavn' });
   assert.equal(result.status, 200);
   assert.deepEqual(result.data, {
     valid: true,
     code: 'VMAAVN',
     partner: 'VMAA Việt Nam',
-    unitPrice: 399000,
-    message: 'Tuyệt vời! Mã ưu đãi đã được xác nhận 🎉\nVMAAVN — VMAA Việt Nam\nGiá vé ưu đãi: 399.000đ/vé'
+    message: 'Cảm ơn bạn! Mã đối tác đã được ghi nhận.\nVMAAVN — VMAA Việt Nam\nPhí tham dự được tính theo chương trình bạn lựa chọn.'
   });
 });
 
-test('the new WD Capital code applies to QR totals and records the partner in Lark', async () => {
+test('the WD Capital code retains standard programme prices and records its partner in Lark', async () => {
   const check = await invoke('discount', { code: '  wdc  ' });
   assert.equal(check.status, 200);
   assert.equal(check.data.code, 'WDC');
   assert.equal(check.data.partner, 'WD Capital');
-  assert.equal(check.data.unitPrice, 399000);
+  assert.equal(check.data.unitPrice, undefined);
   assert.match(check.data.message, /\nWDC — WD Capital\n/);
 
   const payment = await invoke('payment', attendee({ inviteCode: 'wdc', amount: 1 }));
   assert.equal(payment.status, 200);
-  assert.equal(payment.data.amount, 798000);
-  assert.equal(new URL(requests.find(request => request.url.startsWith('https://img.vietqr.io/')).url).searchParams.get('amount'), '798000');
+  assert.equal(payment.data.amount, 1398000);
+  assert.equal(new URL(requests.find(request => request.url.startsWith('https://img.vietqr.io/')).url).searchParams.get('amount'), '1398000');
 
   const result = await invoke('register', await paidAttendee({ inviteCode: 'wdc' }));
   assert.equal(result.status, 200);
-  assert.equal(createdRecords.get(requestId).inviteCode, 'Mã giảm giá: WDC · Đơn vị: WD Capital · Giá vé: 399.000đ/vé');
+  assert.equal(createdRecords.get(requestId).inviteCode, 'Mã đối tác: WDC · Đơn vị: WD Capital');
 });
 
 test('invalid discount codes never reach Lark or change the ticket total', async () => {
   const { validateRegistration } = require('../lib/registration');
-  assert.throws(() => validateRegistration(attendee({ inviteCode: 'NOT-A-CODE' })), /Mã giảm giá không hợp lệ/);
+  assert.throws(() => validateRegistration(attendee({ inviteCode: 'NOT-A-CODE' })), /Mã đối tác không hợp lệ/);
   const result = await invoke('discount', { code: 'NOT-A-CODE' });
   assert.equal(result.status, 400);
-  assert.match(result.data.error, /Mã giảm giá không hợp lệ/);
+  assert.match(result.data.error, /Mã đối tác không hợp lệ/);
   assert.equal(requests.length, 0);
 });
 
@@ -376,7 +422,7 @@ test('retries keep the same Lark idempotency token and exact field mapping', asy
   assert.equal(uploads[0].body.get('parent_type'), 'bitable_image');
   assert.equal(uploads[0].body.get('parent_node'), process.env.LARK_BASE_TOKEN);
   assert.equal(uploads[0].body.get('file').type, 'image/png');
-  assert.equal(uploads[0].body.get('file_name'), `vmaa-${requestId}.png`);
+  assert.equal(uploads[0].body.get('file_name'), `vmaa-receipt-${requestId}.png`);
 });
 
 test('upstream failure never returns a successful registration', async () => {

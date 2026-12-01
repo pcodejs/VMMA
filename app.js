@@ -193,7 +193,25 @@
   dialog.addEventListener('close',() => { document.body.style.overflow = ''; previousFocus?.focus(); });
 
 
-  if(content.tickets.price !== null) { $('#ticket-price').textContent = new Intl.NumberFormat('vi-VN',{style:'currency',currency:content.tickets.currency}).format(content.tickets.price); $('#ticket-status').textContent = 'VÉ THAM DỰ'; }
+  let selectedTicketProgram = window.VMAA_REGISTRATION_CONFIG.programs[0];
+  const ticketMoney = value => new Intl.NumberFormat(i18n.locale, { style:'currency', currency:content.tickets.currency }).format(value);
+  function selectTicketProgram(program) {
+    selectedTicketProgram = program;
+    $('#ticket-price').textContent = ticketMoney(program.price);
+    $('#ticket-scope').textContent = program.label;
+    $('#ticket-exclusion').textContent = program.id === 'combo' ? 'Diễn đàn 13:30–17:30 · Tiệc tối 18:00–21:00' : program.id === 'forum' ? 'Diễn đàn 13:30–17:30 · Không bao gồm tiệc tối' : 'Tiệc tối 18:00–21:00 · Không bao gồm Diễn đàn';
+    $('.ticket-panel [data-registration]').dataset.program = program.id;
+    $$('#ticket-options button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.program === program.id)));
+  }
+  window.VMAA_REGISTRATION_CONFIG.programs.forEach((program, index) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.dataset.program = program.id;
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.innerHTML = `<span>${escape(program.label)}</span><strong>${escape(ticketMoney(program.price))}</strong>`;
+    button.addEventListener('click', () => selectTicketProgram(program));
+    $('#ticket-options').append(button);
+  });
+  selectTicketProgram(selectedTicketProgram);
   $('#ticket-note').textContent = content.tickets.note;
   $('#ticket-dinner-note').textContent = content.tickets.dinnerNote;
   $('#registration-fee-price').textContent = content.tickets.registrationPrice;
@@ -220,8 +238,10 @@
     const partnerGroups = [
       ['coorganizer', 'Đơn vị phối hợp tổ chức'],
       ['strategic', 'Đối tác chiến lược'],
+      ['gold', 'Nhà tài trợ Vàng'],
+      ['silver', 'Nhà tài trợ Bạc'],
       ['companion', 'Đơn vị đồng hành'],
-      ['sponsor', 'Nhà tài trợ']
+      ['media', 'Bảo trợ truyền thông']
     ];
     partnerGroups.forEach(([tier, label]) => {
       const partners = content.partners.filter(partner => partner.tier === tier);
@@ -274,7 +294,8 @@
 
   function updateCurrency() {
     const format = value => new Intl.NumberFormat(i18n.locale, { style: 'currency', currency: content.tickets.currency }).format(value);
-    if (content.tickets.price !== null) $('#ticket-price').textContent = format(content.tickets.price);
+    selectTicketProgram(selectedTicketProgram);
+    $$('#ticket-options strong').forEach((node, index) => { node.textContent = format(window.VMAA_REGISTRATION_CONFIG.programs[index].price); });
     content.sponsorship?.tiers.forEach((tier, index) => {
       const price = $$('.tier-price')[index];
       if (price) price.textContent = sponsorshipPrice(tier);

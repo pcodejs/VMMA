@@ -18,6 +18,7 @@
   const confirmation = document.querySelector('#payment-confirmed');
   const receiptInput = document.querySelector('#payment-receipt');
   const receiptPreview = document.querySelector('#payment-receipt-preview');
+  const portraitInput = document.querySelector('#registration-portrait');
   const money = value => new Intl.NumberFormat(i18n.locale, { style: 'currency', currency: 'VND' }).format(value);
   let previousFocus;
   let previousOverflow;
@@ -28,12 +29,14 @@
   let busy = false;
   let completed = false;
   let receiptHandle;
+  let portraitHandle;
   let previewURL;
   const invoiceTaxCode = form.elements.namedItem('invoiceTaxCode');
   const invoiceName = form.elements.namedItem('invoiceName');
   const invoiceAddress = form.elements.namedItem('invoiceAddress');
   const invoiceRequested = document.querySelector('#registration-invoice-requested');
   const invoiceFields = document.querySelector('#registration-invoice-fields');
+  const invoiceType = form.elements.namedItem('invoiceType');
   const invoiceLookupButton = document.querySelector('#invoice-lookup-button');
   const invoiceLookupStatus = document.querySelector('#invoice-lookup-status');
   const discountCodeInput = document.querySelector('#discount-code');
@@ -79,8 +82,9 @@
   function validateInvoiceTaxCode() {
     const taxCode = invoiceTaxCode.value.replace(/[\s-]/g, '');
     const valid = /^(?:\d{10}|\d{13})$/.test(taxCode);
-    const needsDetails = invoiceRequested.checked && Boolean(taxCode);
-    setValidity(invoiceTaxCode, needsDetails && !valid ? 'Mã số thuế doanh nghiệp cần gồm 10 số hoặc 13 số.' : '');
+    const needsDetails = invoiceRequested.checked;
+    invoiceTaxCode.required = needsDetails && invoiceType.value === config.invoiceTypes[0];
+    setValidity(invoiceTaxCode, needsDetails && Boolean(taxCode) && !valid ? 'Mã số thuế doanh nghiệp cần gồm 10 số hoặc 13 số.' : '');
     invoiceName.required = needsDetails;
     invoiceAddress.required = needsDetails;
     return valid;
@@ -103,6 +107,7 @@
   }
 
   invoiceRequested.addEventListener('change', updateInvoiceFields);
+  invoiceType.addEventListener('change', validateInvoiceTaxCode);
 
   function cancelInvoiceLookup() {
     clearTimeout(invoiceLookupTimer);
@@ -219,7 +224,7 @@
       if (sequence !== discountLookupSequence) return;
       discountCodeInput.value = result.code;
       discountCodeStatus.dataset.state = 'valid';
-      discountCodeStatus.setAttribute('data-i18n-en', `Great! Your partner discount has been confirmed 🎉\n${result.code} — ${result.partner}\nYour special rate: VND ${new Intl.NumberFormat('en-GB').format(result.unitPrice)} per ticket`);
+      discountCodeStatus.setAttribute('data-i18n-en', `Thank you! Your partner code has been recorded.\n${result.code} — ${result.partner}\nYour attendance fee is based on the programme you select.`);
       discountCodeStatus.textContent = result.message;
       revealFeedback(discountCodeStatus);
     } catch (error) {
@@ -259,6 +264,15 @@
     receiptPreview.removeAttribute('src');
     receiptPreview.hidden = true;
   }
+
+  portraitInput.addEventListener('change', () => {
+    portraitHandle = null;
+    const file = portraitInput.files[0];
+    if (file && !validReceipt(file)) {
+      portraitInput.value = '';
+      status.textContent = 'Vui lòng chọn ảnh JPG, PNG hoặc WEBP, tối đa 2 MB.';
+    }
+  });
 
   function validReceipt(file) {
     return file && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) && file.size > 0 && file.size <= config.maxReceiptBytes;
@@ -308,6 +322,17 @@
   }
   title.addEventListener('change', updateTitleOther);
   const quantity = form.elements.namedItem('quantity');
+  const program = form.elements.namedItem('program');
+  config.programs.forEach(choice => program.add(new Option(`${choice.label} · ${new Intl.NumberFormat('vi-VN').format(choice.price)}đ/vé`, choice.value)));
+  function updatePricePreview() {
+    const choice = config.programs.find(item => item.value === program.value);
+    const count = config.quantities.indexOf(quantity.value) + 1;
+    const preview = document.querySelector('#registration-price-preview');
+    preview.textContent = !choice ? '' : form.elements.namedItem('attendeeType').value === 'guest' ? i18n.t(config.paymentLabels.guest) : count === 6 ? i18n.t('Trên 5 vé, Ban Tổ chức sẽ liên hệ trao đổi giá ưu đãi.') : `${i18n.t(choice.label)} · ${money(choice.price)}${i18n.t('/vé')}${count > 0 ? ` × ${count} = ${money(choice.price * count)}` : ''}`;
+  }
+  program.addEventListener('change', updatePricePreview);
+  quantity.addEventListener('change', updatePricePreview);
+  form.elements.namedItem('attendeeType').addEventListener('change', updatePricePreview);
   const companions = form.elements.namedItem('companions');
   function updateCompanions() {
     const needsList = Boolean(quantity.value) && quantity.value !== config.quantities[0];
@@ -442,6 +467,9 @@
       clearReceipt();
       showStep('information', 0);
     }
+    const selected = config.programs.find(choice => choice.id === trigger.dataset.program);
+    if (selected) program.value = selected.value;
+    updatePricePreview();
     dialog.showModal();
     document.body.style.overflow = 'hidden';
   }));
@@ -468,6 +496,7 @@
     dialog.setAttribute('aria-busy', String(value));
     dialog.querySelectorAll('[data-registration-action]').forEach(button => { button.disabled = value; });
     receiptInput.disabled = value;
+    portraitInput.disabled = value;
     discountCodeInput.disabled = value;
     discountCheckButton.disabled = value || discountLookupPending;
     updateInvoiceFields();
@@ -498,7 +527,13 @@
       return;
     }
     cancelInvoiceLookup();
+    if (portraitInput.files[0] && !validReceipt(portraitInput.files[0])) {
+      status.textContent = 'Vui lòng chọn ảnh JPG, PNG hoặc WEBP, tối đa 2 MB.';
+      portraitInput.focus();
+      return;
+    }
     const data = Object.fromEntries(fields);
+    if (!invoiceRequested.checked) data.invoiceType = 'Không';
     if (data.title === 'Khác') data.title = data.titleOther.trim();
     delete data.titleOther;
     data.connections = selectedConnections;
@@ -507,6 +542,7 @@
       requestId = crypto.randomUUID();
       currentFingerprint = fingerprint;
       clearReceipt();
+      portraitHandle = null;
     }
     setBusy(true, 'Đang chuẩn bị thông tin đăng ký…');
     try {
@@ -515,6 +551,7 @@
       confirmation.checked = false;
       document.querySelector('#payment-name').textContent = data.name;
       document.querySelector('#payment-phone').textContent = data.phone;
+      document.querySelector('#payment-program').textContent = i18n.t(config.programs.find(choice => choice.value === data.program).label);
       currentPaymentAmount = details.amount;
       document.querySelector('#payment-amount').textContent = money(details.amount);
       document.querySelector('#payment-bank').textContent = `${details.bank.name} · ${details.bank.account}`;
@@ -524,7 +561,7 @@
       const paymentDiscount = document.querySelector('#payment-discount');
       if (details.discount) {
         paymentDiscountRow.hidden = false;
-        paymentDiscount.textContent = `${details.discount.code} — ${details.discount.partner} · Giá ưu đãi: ${money(details.discount.unitPrice)}/vé`;
+        paymentDiscount.textContent = `${details.discount.code} — ${details.discount.partner}`;
       } else {
         paymentDiscountRow.hidden = true;
         paymentDiscount.textContent = '';
@@ -566,6 +603,12 @@
     }
     setBusy(true, 'Đang gửi đăng ký tới Ban Tổ chức…');
     try {
+      if (portraitInput.files[0] && !portraitHandle) {
+        status.textContent = 'Đang tải ảnh cá nhân…';
+        const uploaded = await post('/api/portrait', { ...currentData, requestId, portrait: await receiptData(portraitInput.files[0]) });
+        if (!uploaded.portraitHandle) throw new Error('Chưa tải được ảnh cá nhân. Vui lòng thử lại.');
+        portraitHandle = uploaded.portraitHandle;
+      }
       if (needsPayment && !receiptHandle) {
         status.textContent = 'Đang tải ảnh biên lai…';
         const uploaded = await post('/api/receipt', { ...currentData, requestId, paymentConfirmed: true, receipt: await receiptData(receiptInput.files[0]) });
@@ -573,7 +616,7 @@
         receiptHandle = uploaded.receiptHandle;
       }
       status.textContent = 'Đang gửi đăng ký tới Ban Tổ chức…';
-      const result = await post('/api/register', { ...currentData, requestId, paymentConfirmed: confirmation.checked, receiptHandle: needsPayment ? receiptHandle : undefined });
+      const result = await post('/api/register', { ...currentData, requestId, paymentConfirmed: confirmation.checked, receiptHandle: needsPayment ? receiptHandle : undefined, portraitHandle: portraitInput.files[0] ? portraitHandle : undefined });
       if (result.success !== true) throw new Error('Chưa xác nhận được kết quả gửi đăng ký. Vui lòng thử lại.');
       completed = true;
       clearReceipt();
@@ -581,10 +624,12 @@
       document.querySelector('#registration-success-title').focus();
     } catch (error) {
       if (error.message.includes('tải lại ảnh biên lai')) receiptHandle = null;
+      if (error.message.includes('tải lại ảnh cá nhân')) portraitHandle = null;
       status.textContent = error.name === 'TimeoutError' ? 'Kết nối đang chậm. Bạn có thể bấm gửi lại để kiểm tra kết quả đăng ký.' : error.message;
     } finally { setBusy(false); }
   });
   document.addEventListener('vmaa:languagechange', () => {
+    updatePricePreview();
     if (currentPaymentAmount !== undefined) document.querySelector('#payment-amount').textContent = money(currentPaymentAmount);
   });
   document.querySelector('#payment-copy-memo').addEventListener('click', async () => {

@@ -1337,6 +1337,22 @@ details[open] > summary > .disclosure-mark::after {
 #main .partners .communication-grid article > .micro { display: block; margin-bottom: 8px; }
 #main .registration .registration-layout { gap: 48px; }
 #main .registration .ticket-panel { border-radius: 12px; }
+#main .registration .ticket-options { display: grid; gap: 8px; margin-bottom: 20px; }
+#main .registration .ticket-options button {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 12px; min-height: 56px; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: 8px; color: var(--reading-secondary); background: transparent;
+  font: inherit; font-size: 14px; line-height: 1.5; text-align: left;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+#main .registration .ticket-options button strong { color: var(--text); font-weight: 550; white-space: nowrap; }
+#main .registration .ticket-options button[aria-pressed="true"] { border-color: var(--lavender); background: rgb(202 192 240 / 10%); color: var(--text); }
+#main .registration .ticket-options button:hover { border-color: var(--lavender); }
+#main .portfolio-speakers .speaker-update-note { margin: 24px 0 0; max-width: 68ch; font-size: 14px; line-height: 1.7; color: var(--reading-secondary); }
+.speaker-portrait img[src*="nguyen-duc-kien-studio-20261201"],
+.dialog-portrait img[src*="nguyen-duc-kien-studio-20261201"] { transform: scale(1.65); transform-origin: 50% 75%; }
+.speaker-portrait img[src*="vu-ngoc-duong-studio-20261201"],
+.dialog-portrait img[src*="vu-ngoc-duong-studio-20261201"] { transform: scale(1.4); transform-origin: 50% 35%; }
 #main .registration .ticket-panel .ticket-fineprint,
 #main .registration .ticket-panel .ticket-exclusion { font-size: 14px; line-height: 1.7; }
 .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }

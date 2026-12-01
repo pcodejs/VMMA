@@ -1,8 +1,13 @@
 (function (root) {
   const config = {
-    price: 500000,
-    discountPrice: 399000,
+    programs: [
+      { id: 'combo', value: 'Tham gia hội nghị (13h30 - 17h30) và tiệc tối (18h00 - 21h00)', label: 'Diễn đàn & tiệc tối', price: 699000 },
+      { id: 'forum', value: 'Chỉ tham gia phiên hội nghị: 13h30 - 17h30 ', label: 'Chỉ tham gia Diễn đàn', price: 299000 },
+      { id: 'dinner', value: 'Chỉ tham gia tiệc tối (18h00 - 21h00)', label: 'Chỉ tham gia tiệc tối', price: 499000 }
+    ],
+    invoiceTypes: ['Có. Xuất hoá đơn công ty', 'Có. Xuất hoá đơn cá nhân', 'Không'],
     receiptFieldId: 'fld1O49NDC',
+    portraitFieldId: 'fldT5iX3Qd',
     maxReceiptBytes: 2 * 1024 * 1024,
     bank: {
       bin: '970422',
@@ -38,7 +43,7 @@
       company: 'fldBf5wvXt', title: 'fld5XBBP7C', companySize: 'fldgH4L5HI',
       stage: 'fldZhnxK3v', industry: 'fldY9JP3Q2', industryOther: 'fldpIr8Dkq',
       connections: 'fldmyrqafx', connectionsOther: 'fldQjssn7U',
-      inviteCode: 'fld7KEG8lq', quantity: 'fld1lcl8fp', companions: 'fldl4Hfegw', payment: 'fldCEUM1kz', privacyConsent: 'fld3LZnubC',
+      inviteCode: 'fld7KEG8lq', program: 'fldYIte4AP', quantity: 'fld1lcl8fp', companions: 'fldl4Hfegw', payment: 'fldCEUM1kz', privacyConsent: 'fld3LZnubC', invoiceType: 'fld7oPCGsl',
       invoiceInfo: 'flde0FLtuK'
     }
   };

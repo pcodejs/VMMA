@@ -1,4 +1,4 @@
-/* Speaker profiles and logo groups updated from organiser materials shared on 21–22 November 2026. */
+/* Updated from Nguyễn Thị Ích’s private Zalo messages, supplied logo folders and agenda on 1 December 2026. */
 window.VMAA_CONTENT = {
   "event": {
     "name": "Diễn đàn M&A Miền Trung 2026",
@@ -8,7 +8,8 @@ window.VMAA_CONTENT = {
     "venue": "The Nalod Hotel - Nhà Khách Quốc Hội Đà Nẵng",
     "registrationDeadline": null,
     "dinnerStart": "2026-12-13T18:00:00+07:00",
-    "dinnerEnd": "2026-12-13T20:30:00+07:00"
+    "dinnerEnd": "2026-12-13T21:00:00+07:00",
+    "address": "192 Võ Nguyên Giáp, Phường An Hải, Thành phố Đà Nẵng"
   },
   "links": {
     "registration": "",
@@ -31,7 +32,7 @@ window.VMAA_CONTENT = {
       "title": "Chuyên gia kinh tế · Phó Chủ tịch Điều hành",
       "organization": "Hiệp hội Mua bán và Sáp nhập Doanh nghiệp Việt Nam (VMAA)",
       "forumRole": "Diễn giả · Phiên thảo luận 1",
-      "image": "assets/speakers/nguyen-duc-kien-studio-20261123.webp",
+      "image": "assets/speakers/nguyen-duc-kien-studio-20261201.webp",
       "imageStyle": "editorial",
       "bio": "Nguyên Tổ trưởng Tổ Tư vấn kinh tế của Thủ tướng Chính phủ. Với kinh nghiệm tư vấn chính sách và vai trò Phó Chủ tịch Điều hành VMAA, ông mang đến góc nhìn về tăng trưởng doanh nghiệp, kết nối nguồn lực và cơ hội M&A tại miền Trung."
     },
@@ -45,6 +46,15 @@ window.VMAA_CONTENT = {
       "bio": "Tiến sĩ Tài chính, Đại học La Trobe (Úc). Chủ nhiệm các đề tài cấp Nhà nước và cấp Bộ về quyết định tài chính, thâu tóm công ty, sáp nhập và mua lại, cùng rủi ro chính sách trong thị trường M&A Việt Nam. Nguyên Trưởng phòng Khoa học và Hợp tác Quốc tế của Trường."
     },
     {
+      "name": "TS. Vũ Ngọc Dương",
+      "title": "Giảng viên · Trưởng Ban Đào tạo VMAA",
+      "organization": "Trường Đại học Luật Hà Nội · VMAA",
+      "forumRole": "Diễn giả · Phiên thảo luận 1",
+      "image": "assets/speakers/vu-ngoc-duong-studio-20261201.webp",
+      "bio": "Giảng viên Trường Đại học Luật Hà Nội, Ủy viên Ban Thường vụ và Trưởng Ban Đào tạo Hiệp hội Mua bán và Sáp nhập Doanh nghiệp Việt Nam (VMAA).",
+      "imageStyle": "editorial"
+    },
+    {
       "name": "Bình Lê Vandekerckove",
       "title": "Tổng Giám đốc, Trưởng bộ phận Tư vấn",
       "organization": "ASART Deal Advisory",
@@ -52,127 +62,159 @@ window.VMAA_CONTENT = {
       "image": "assets/speakers/binh-le-vandekerckove-studio-20261123.webp",
       "imageStyle": "editorial",
       "bio": "Hơn 15 năm kinh nghiệm tư vấn chiến lược và M&A; từng làm việc tại một trong bốn hãng tư vấn lớn nhất thế giới. Sáng lập và dẫn dắt ASART từ năm 2017, tập trung vào tư vấn thương vụ, chiến lược và tài chính doanh nghiệp. Thạc sĩ Quản trị Kinh doanh, Đại học Indiana (Hoa Kỳ)."
+    },
+    {
+      "name": "TS. Vũ Anh Đông",
+      "title": "Giám đốc Vận hành (COO)",
+      "organization": "LLEAD Capital · VMAA",
+      "forumRole": "Diễn giả · Phiên thảo luận 2",
+      "image": "assets/speakers/vu-anh-dong-studio-20261201.webp",
+      "bio": "COO LLEAD Capital, Ủy viên Ban Chấp hành VMAA, Phó Trưởng Ban M&A Doanh nghiệp và Tái cấu trúc, Phó Trưởng Ban Đào tạo VMAA.",
+      "imageStyle": "editorial"
+    },
+    {
+      "name": "Nguyễn Văn Chương",
+      "title": "Phó Chủ tịch YBA Đà Nẵng",
+      "organization": "YBA Đà Nẵng · SwissEP Việt Nam",
+      "forumRole": "Diễn giả · Phiên thảo luận 2",
+      "image": "assets/speakers/nguyen-van-chuong-studio-20261201.webp",
+      "bio": "Phó Chủ tịch Hội Doanh nhân trẻ Đà Nẵng (YBA Đà Nẵng), Quản lý SwissEP Việt Nam tại Đà Nẵng.",
+      "imageStyle": "editorial"
+    },
+    {
+      "name": "Phạm Lê Nhật Quang",
+      "title": "Investment Committee",
+      "organization": "ABB Private Equity",
+      "forumRole": "Diễn giả · Phiên thảo luận 2",
+      "image": "assets/speakers/pham-le-nhat-quang-studio-20261201.webp",
+      "bio": "Phụ trách tại Investment Committee, ABB Private Equity. Tham gia Phiên thảo luận 2 về chiến lược vốn cho tăng trưởng.",
+      "imageStyle": "editorial"
     }
   ],
   "partners": [
     {
       "name": "IPC M&A Vietnam",
       "tier": "coorganizer",
-      "logo": "assets/partners/ipc-ma-vietnam-20261123.webp"
+      "logo": "assets/partners/ipc-ma-vietnam-20261201.webp"
     },
     {
       "name": "Ban M&A Bất động sản – VMAA",
       "tier": "coorganizer",
-      "logo": "assets/partners/vmaa-real-estate-20261123.webp"
+      "logo": "assets/partners/vmaa-real-estate-20261201.webp"
+    },
+    {
+      "name": "D2 Events",
+      "tier": "coorganizer",
+      "logo": "assets/partners/d2-events-20261201.webp"
     },
     {
       "name": "DNIC – Trung tâm Đổi mới sáng tạo Đà Nẵng",
       "tier": "strategic",
-      "logo": "assets/partners/dnic-20261123.webp"
+      "logo": "assets/partners/dnic-20261201.webp"
     },
     {
       "name": "Hội Doanh nhân trẻ Đà Nẵng (YBA Đà Nẵng)",
       "tier": "strategic",
-      "logo": "assets/partners/yba-da-nang-20261123.webp"
+      "logo": "assets/partners/yba-da-nang-20261201.webp"
     },
     {
       "name": "JCI Việt Nam",
       "tier": "strategic",
-      "logo": "assets/partners/jci-vietnam-20261123.webp"
+      "logo": "assets/partners/jci-vietnam-20261201.webp"
+    },
+    {
+      "name": "LLEAD Capital",
+      "tier": "gold",
+      "logo": "assets/partners/llead-capital-20261201.webp"
+    },
+    {
+      "name": "Satori",
+      "tier": "silver",
+      "logo": "assets/partners/satori-20261201.webp"
+    },
+    {
+      "name": "City Land Digital",
+      "tier": "silver",
+      "logo": "assets/partners/city-land-digital-20261201.webp"
     },
     {
       "name": "AnNam Partners",
       "tier": "companion",
-      "logo": "assets/partners/annam-partners-20261123.webp",
+      "logo": "assets/partners/annam-partners-20261201.webp",
       "featured": true
     },
     {
       "name": "WD Capital",
       "tier": "companion",
-      "logo": "assets/partners/wd-capital-20261123.webp",
+      "logo": "assets/partners/wd-capital-20261201.webp",
       "featured": true
     },
     {
       "name": "Ascentium",
       "tier": "companion",
-      "logo": "assets/partners/ascentium-20261123.webp",
+      "logo": "assets/partners/ascentium-20261201.webp",
       "featured": true
     },
     {
       "name": "ASART Deal Advisory",
       "tier": "companion",
-      "logo": "assets/partners/asart-20261123.webp",
+      "logo": "assets/partners/asart-20261201.webp",
       "featured": true
     },
     {
       "name": "CBRE",
       "tier": "companion",
-      "logo": "assets/partners/cbre-20261123.webp",
+      "logo": "assets/partners/cbre-20261201.webp",
       "featured": true
     },
     {
-      "name": "SIYB Việt Nam",
+      "name": "M&A Việt Phát",
       "tier": "companion",
-      "logo": "assets/partners/siyb-20261123.webp"
-    },
-    {
-      "name": "Hiệp hội Doanh nghiệp nhỏ và vừa TP. Đà Nẵng (DANASME)",
-      "tier": "companion",
-      "logo": "assets/partners/danasme-20261123.webp"
-    },
-    {
-      "name": "Trung tâm tài chính quốc tế Việt Nam tại TP. Đà Nẵng (VIFC-DN)",
-      "tier": "companion",
-      "logo": "assets/partners/vifc-dn-20261123.webp"
-    },
-    {
-      "name": "DNES — Vườn ươm doanh nghiệp Đà Nẵng",
-      "tier": "companion",
-      "logo": "assets/partners/dnes-20261123.webp"
-    },
-    {
-      "name": "Startup Vietnam Foundation (SVF)",
-      "tier": "companion",
-      "logo": "assets/partners/svf-20261123.webp"
+      "logo": "assets/partners/ma-viet-phat-20261201.webp"
     },
     {
       "name": "JCI Hội An",
       "tier": "companion",
-      "logo": "assets/partners/jci-hoi-an-20261123.webp"
+      "logo": "assets/partners/jci-hoi-an-20261201.webp"
     },
     {
-      "name": "Nice Nest",
-      "tier": "sponsor",
-      "logo": "assets/partners/nice-nest-20261123.webp"
+      "name": "Songhan Incubator",
+      "tier": "companion",
+      "logo": "assets/partners/songhan-incubator-20261201.webp"
     },
     {
-      "name": "SCTV",
-      "tier": "sponsor",
-      "logo": "assets/partners/sctv-20261123.webp"
+      "name": "DNES — Vườn ươm doanh nghiệp Đà Nẵng",
+      "tier": "companion",
+      "logo": "assets/partners/dnes-20261201.webp"
     },
     {
-      "name": "Satori",
-      "tier": "sponsor",
-      "logo": "assets/partners/satori-20261123.webp"
+      "name": "Zene Capital",
+      "tier": "companion",
+      "logo": "assets/partners/zene-capital-20261201.webp"
     },
     {
       "name": "GoTek",
-      "tier": "sponsor",
-      "logo": "assets/partners/gotek-20261123.webp"
+      "tier": "companion",
+      "logo": "assets/partners/gotek-20261201.webp"
     },
     {
-      "name": "D2 Events",
-      "tier": "sponsor",
-      "logo": "assets/partners/d2-events-20261123.webp"
+      "name": "Startup Vietnam Foundation (SVF)",
+      "tier": "companion",
+      "logo": "assets/partners/svf-20261201.webp"
+    },
+    {
+      "name": "SCTV",
+      "tier": "media",
+      "logo": "assets/partners/sctv-20261201.webp"
     }
   ],
   "tickets": {
-    "price": 500000,
+    "price": 699000,
     "currency": "VND",
-    "note": "Phí tham dự Diễn đàn là 500.000 VNĐ/khách, chưa bao gồm chương trình “Tiệc ra mắt và Kết nối Cộng đồng M&A Miền Trung”. Khách mời, diễn giả và đối tác được miễn phí. Đăng ký trên 5 vé, vui lòng liên hệ Ban Tổ chức.",
-    "dinnerNote": "Chương trình “Tiệc ra mắt và Kết nối Cộng đồng M&A Miền Trung” diễn ra từ 18:00–20:30 cùng ngày. Quý Anh/Chị có nhu cầu tham dự chương trình tiệc vui lòng liên hệ Ban Tổ chức.",
-    "registrationPrice": "Phí tham dự Diễn đàn: 500.000đ/vé.",
-    "registrationDinner": "Lưu ý: Phí tham dự Diễn đàn chưa bao gồm chương trình “Tiệc ra mắt và Kết nối Cộng đồng M&A Miền Trung” diễn ra từ 18:00 – 20:30 cùng ngày."
+    "note": "Chọn chương trình phù hợp: Diễn đàn & tiệc tối 699.000đ/vé; chỉ Diễn đàn 299.000đ/vé; chỉ tiệc tối 499.000đ/vé. Khách mời, diễn giả và đối tác được miễn phí. Đăng ký trên 5 vé, vui lòng liên hệ Ban Tổ chức.",
+    "dinnerNote": "Tiệc ra mắt và kết nối cộng đồng M&A Miền Trung diễn ra từ 18:00–21:00 cùng ngày.",
+    "registrationPrice": "Diễn đàn & tiệc tối: 699.000đ/vé. Chỉ Diễn đàn: 299.000đ/vé. Chỉ tiệc tối: 499.000đ/vé.",
+    "registrationDinner": "Diễn đàn: 13:30–17:30. Tiệc tối: 18:00–21:00. Chọn phần chương trình bạn muốn tham dự để nhận QR đúng số tiền."
   },
   "agenda": [
     {
@@ -189,7 +231,7 @@ window.VMAA_CONTENT = {
     },
     {
       "start": "14:00",
-      "end": "14:20",
+      "end": "14:15",
       "kind": "",
       "title": "Ra mắt VMAA Miền Trung – Khai mở hệ sinh thái M&A khu vực",
       "detail": "VMAA Central Vietnam Launch – Activating the Regional M&A Ecosystem",
@@ -204,12 +246,12 @@ window.VMAA_CONTENT = {
       "category": "forum"
     },
     {
-      "start": "14:20",
+      "start": "14:15",
       "end": "14:35",
       "kind": "",
       "title": "Bản đồ dòng vốn và thương vụ Việt Nam 2026: Những cơ hội tiếp theo sẽ đến từ đâu?",
       "detail": "Vietnam Capital & Deal Map 2026: Where Will the Next Deals Come From?",
-      "format": "Trình bày",
+      "format": "Opening Keynote",
       "objectives": [
         "Tổng quan thị trường M&A, xác định động lực thị trường, bản đồ cơ hội và vai trò của M&A đối với tăng trưởng khu vực."
       ],
@@ -237,9 +279,9 @@ window.VMAA_CONTENT = {
       "start": "15:20",
       "end": "15:35",
       "kind": "",
-      "title": "Coffee Break",
+      "title": "Coffee Break & Kết nối",
       "detail": "",
-      "format": "Giải lao",
+      "format": "Kết nối",
       "objectives": [
         "Kết nối giữa khách tham dự."
       ],
@@ -266,46 +308,34 @@ window.VMAA_CONTENT = {
     {
       "start": "16:20",
       "end": "16:40",
-      "kind": "Chia sẻ chuyên gia",
-      "title": "Điều gì làm nên một thương vụ M&A thành công?",
-      "detail": "M&A Reality Check: What Makes a Deal Happen?",
-      "format": "Chia sẻ chuyên gia",
+      "kind": "",
+      "title": "Hỏi đáp mở cùng các chuyên gia",
+      "detail": "Open Q&A",
+      "format": "Hỏi đáp",
       "objectives": [
-        "Làm rõ 5–7 yếu tố doanh nghiệp cần chuẩn bị trước khi bước vào M&A – ở mức overview: cấu trúc doanh nghiệp, tài chính, thuế, pháp lý, con người, định giá và mức độ chuẩn bị."
+        "Đặt câu hỏi và trao đổi trực tiếp với các chuyên gia từ hai phiên thảo luận."
       ],
       "category": "forum"
     },
     {
       "start": "16:40",
-      "end": "17:00",
-      "kind": "",
-      "title": "Q&A",
-      "detail": "",
-      "format": "Hỏi đáp",
-      "objectives": [
-        "Khán giả đặt câu hỏi trực tiếp cho panelists."
-      ],
-      "category": "forum"
-    },
-    {
-      "start": "17:00",
-      "end": "17:15",
+      "end": "16:55",
       "kind": "VMAA Miền Trung",
-      "title": "Từ tiềm năng đến hành động VMAA Miền Trung",
-      "detail": "Activating the Corridor: VMAA Central Vietnam Action Agenda.",
-      "format": "VMAA Miền Trung",
+      "title": "Tổng kết & Thông báo tuyển hội viên",
+      "detail": "Từ tiềm năng đến hành động: VMAA Miền Trung",
+      "format": "Bế mạc",
       "objectives": [
         "Công bố các sáng kiến dự kiến của VMAA miền Trung."
       ],
       "category": "forum"
     },
     {
-      "start": "17:15",
-      "end": "17:30",
+      "start": "16:55",
+      "end": "17:10",
       "kind": "",
       "title": "Deal Connect Session",
       "detail": "",
-      "format": "Bế mạc",
+      "format": "Kết nối",
       "objectives": [
         "Kết nối chuyên sâu giữa speaker, doanh nghiệp, nhà đầu tư và đối tác; giới thiệu booth/đơn vị hỗ trợ."
       ],
@@ -313,7 +343,7 @@ window.VMAA_CONTENT = {
     },
     {
       "start": "18:00",
-      "end": "20:30",
+      "end": "21:00",
       "kind": "",
       "title": "Tiệc ra mắt và kết nối cộng đồng M&A Miền Trung",
       "detail": "VMAA Central Vietnam Founding & Networking Dinner",
