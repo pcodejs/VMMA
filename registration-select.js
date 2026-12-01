@@ -99,6 +99,22 @@
         button.focus({ preventScroll: true });
       }
 
+      function position() {
+        const bounds = button.getBoundingClientRect();
+        const dialog = select.closest('dialog').getBoundingClientRect();
+        const toolbarBottom = select.closest('dialog').querySelector('.registration-toolbar').getBoundingClientRect().bottom;
+        const topLimit = Math.max(dialog.top, toolbarBottom) + 8;
+        const bottomLimit = Math.min(innerHeight, dialog.bottom) - 8;
+        if (bounds.bottom <= topLimit || bounds.top >= bottomLimit) { close(); return; }
+        const below = bottomLimit - bounds.bottom - 6;
+        const above = bounds.top - topLimit - 6;
+        const upwards = below < 200 && above > below;
+        popup.style.width = `${Math.min(bounds.width, innerWidth - 32)}px`;
+        popup.style.left = `${Math.max(16, Math.min(bounds.left, innerWidth - bounds.width - 16))}px`;
+        popup.style.maxHeight = `${Math.min(320, Math.max(96, upwards ? above : below))}px`;
+        popup.style.top = `${upwards ? bounds.top - popup.offsetHeight - 6 : bounds.bottom + 6}px`;
+      }
+
       function open() {
         if (button.disabled) return;
         close();
@@ -115,21 +131,11 @@
           item.addEventListener('click', () => choose(optionIndex));
           popup.append(item);
         });
-        const bounds = button.getBoundingClientRect();
-        const dialog = select.closest('dialog').getBoundingClientRect();
-        const toolbarBottom = select.closest('dialog').querySelector('.registration-toolbar').getBoundingClientRect().bottom;
-        const topLimit = Math.max(dialog.top, toolbarBottom) + 8;
-        const bottomLimit = Math.min(innerHeight, dialog.bottom) - 8;
-        const below = bottomLimit - bounds.bottom - 6;
-        const above = bounds.top - topLimit - 6;
-        const upwards = below < 200 && above > below;
-        popup.style.width = `${Math.min(bounds.width, innerWidth - 32)}px`;
-        popup.style.left = `${Math.max(16, Math.min(bounds.left, innerWidth - bounds.width - 16))}px`;
-        popup.style.maxHeight = `${Math.min(320, Math.max(96, upwards ? above : below))}px`;
         popup.hidden = false;
         if (popup.popover) popup.showPopover();
-        popup.style.top = `${upwards ? bounds.top - popup.offsetHeight - 6 : bounds.bottom + 6}px`;
-        active = { button, popup };
+        active = { button, popup, position };
+        position();
+        if (!active) return;
         button.setAttribute('aria-expanded', 'true');
         highlight(Math.max(0, select.selectedIndex));
       }
@@ -178,7 +184,7 @@
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
     else if (event.key === 'Tab') close();
   }, true);
-  document.addEventListener('scroll', event => { if (active && event.target !== active.popup) close(); }, true);
+  document.addEventListener('scroll', event => { if (active && event.target !== active.popup) active.position(); }, true);
   window.addEventListener('resize', close);
   document.addEventListener('vmaa:languagechange', () => { close(); controls.forEach(sync => sync()); });
   window.VMAA_SELECTS = { enhance };
