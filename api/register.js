@@ -18,6 +18,6 @@ module.exports = async function register(req, res) {
       body: JSON.stringify({ fields })
     });
     if (!result.data?.record?.record_id) throw new RegistrationError('Chưa xác nhận được kết quả lưu đăng ký. Vui lòng thử lại.', 502);
-    res.status(200).json({ success: true });
+    res.status(200).json({ success: true, reviewStatus: data.reviewStatus });
   } catch (error) { sendError(res, error); }
 };

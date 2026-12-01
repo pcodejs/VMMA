@@ -39,7 +39,7 @@ beforeEach(() => {
   const choicesByField = {
     companySize: config.companySizes, stage: config.stages, industry: config.industries,
     connections: config.connections, quantity: config.quantities, program: config.programs.map(choice => choice.value), invoiceType: config.invoiceTypes,
-    payment: Object.values(config.paymentLabels), privacyConsent: config.privacyConsents
+    payment: [...Object.values(config.paymentLabels), config.legacyGuestPaymentLabel], privacyConsent: config.privacyConsents
   };
   for (const [key, choices] of Object.entries(choicesByField)) {
     const field = schema.find(item => item.field_id === config.fieldIds[key]);
@@ -172,7 +172,7 @@ test('all ticket quantities calculate on the server', () => {
 
 test('all three programme prices reach an independently decoded QR and the exact Lark choice', async () => {
   for (const [index, expected] of [[0, 1398000], [1, 598000], [2, 998000]]) {
-    const data = attendee({ program: config.programs[index].value, amount: 1, unitPrice: 1, inviteCode: 'WDC' });
+    const data = attendee({ program: config.programs[index].value, amount: 1, unitPrice: 1 });
     const payment = await invoke('payment', data);
     assert.equal(payment.status, 200);
     assert.equal(payment.data.amount, expected);
@@ -183,7 +183,7 @@ test('all three programme prices reach an independently decoded QR and the exact
     const { validateRegistration, recordFields } = require('../lib/registration');
     const mapped = recordFields(validateRegistration(data), schema);
     assert.equal(mapped.program, config.programs[index].value);
-    assert.equal(mapped.inviteCode, 'Mã đối tác: WDC · Đơn vị: WD Capital');
+    assert.equal(mapped.inviteCode, undefined);
   }
   const { validateRegistration } = require('../lib/registration');
   assert.throws(() => validateRegistration(attendee({ program: '' })), /chương trình/);
@@ -214,53 +214,43 @@ test('invoice preference is preserved in Lark and rejects unknown choices', asyn
   assert.throws(() => validateRegistration(attendee({ invoiceType: 'invalid' })), /hóa đơn VAT/);
 });
 
-test('valid partner codes record the referrer without changing the selected programme price', async () => {
-  const { validateRegistration, recordFields } = require('../lib/registration');
-  const data = validateRegistration(attendee({ inviteCode: '  Reforum  ' }));
-  assert.equal(data.amount, 1398000);
-  assert.deepEqual(data.discount, { code: 'REFORUM', partner: 'Reforum' });
-  assert.match(data.inviteCode, /Mã đối tác: REFORUM/);
-  assert.match(recordFields(data, schema).inviteCode, /Reforum/);
-  const payment = await invoke('payment', attendee({ inviteCode: 'VMAAVN' }));
-  assert.equal(payment.status, 200);
-  assert.equal(payment.data.amount, 1398000);
-  assert.equal(payment.data.discount.partner, 'VMAA Việt Nam');
-  assert.equal(new URL(requests.find(request => request.url.startsWith('https://img.vietqr.io/')).url).searchParams.get('amount'), '1398000');
-  const result = await invoke('discount', { code: 'vmaavn' });
-  assert.equal(result.status, 200);
-  assert.deepEqual(result.data, {
-    valid: true,
-    code: 'VMAAVN',
-    partner: 'VMAA Việt Nam',
-    message: 'Cảm ơn bạn! Mã đối tác đã được ghi nhận.\nVMAAVN — VMAA Việt Nam\nPhí tham dự được tính theo chương trình bạn lựa chọn.'
-  });
-});
-
-test('the WD Capital code retains standard programme prices and records its partner in Lark', async () => {
-  const check = await invoke('discount', { code: '  wdc  ' });
-  assert.equal(check.status, 200);
-  assert.equal(check.data.code, 'WDC');
-  assert.equal(check.data.partner, 'WD Capital');
-  assert.equal(check.data.unitPrice, undefined);
-  assert.match(check.data.message, /\nWDC — WD Capital\n/);
-
-  const payment = await invoke('payment', attendee({ inviteCode: 'wdc', amount: 1 }));
-  assert.equal(payment.status, 200);
-  assert.equal(payment.data.amount, 1398000);
-  assert.equal(new URL(requests.find(request => request.url.startsWith('https://img.vietqr.io/')).url).searchParams.get('amount'), '1398000');
-
-  const result = await invoke('register', await paidAttendee({ inviteCode: 'wdc' }));
-  assert.equal(result.status, 200);
-  assert.equal(createdRecords.get(requestId).inviteCode, 'Mã đối tác: WDC · Đơn vị: WD Capital');
-});
-
-test('invalid discount codes never reach Lark or change the ticket total', async () => {
+test('paused partner codes are rejected by every entry point and never change the standard price', async () => {
   const { validateRegistration } = require('../lib/registration');
-  assert.throws(() => validateRegistration(attendee({ inviteCode: 'NOT-A-CODE' })), /Mã đối tác không hợp lệ/);
-  const result = await invoke('discount', { code: 'NOT-A-CODE' });
-  assert.equal(result.status, 400);
-  assert.match(result.data.error, /Mã đối tác không hợp lệ/);
+  for (const code of ['VMAAVN', 'wdc', 'REFORUM', 'NOT-A-CODE']) {
+    assert.throws(() => validateRegistration(attendee({ inviteCode: code, amount: 1 })), /tạm ngừng áp dụng/);
+    for (const endpoint of ['discount', 'payment', 'register']) {
+      const result = await invoke(endpoint, endpoint === 'discount' ? { code } : attendee({ inviteCode: code }));
+      assert.equal(result.status, 400);
+      assert.match(result.data.error, /tạm ngừng áp dụng/);
+    }
+  }
   assert.equal(requests.length, 0);
+  for (const program of config.programs) {
+    const data = validateRegistration(attendee({ program: program.value, inviteCode: '' }));
+    assert.equal(data.amount, program.price * 2);
+    assert.equal(data.discount, null);
+    assert.equal(data.inviteCode, '');
+  }
+});
+
+test('guest requests remain pending and save a distinct review choice without modifying previous guest data', async () => {
+  const { validateRegistration, recordFields } = require('../lib/registration');
+  const data = attendee({ attendeeType: 'guest', paymentConfirmed: true, reviewStatus: 'approved' });
+  const validated = validateRegistration(data, true);
+  assert.equal(validated.reviewStatus, 'pending_guest_review');
+  assert.equal(validated.payment, config.paymentLabels.guest);
+  assert.notEqual(validated.payment, config.legacyGuestPaymentLabel);
+  const payment = await invoke('payment', data);
+  assert.equal(payment.status, 200);
+  assert.equal(payment.data.reviewStatus, 'pending_guest_review');
+  assert.equal(payment.data.qrDataURL, null);
+  const result = await invoke('register', data);
+  assert.equal(result.status, 200);
+  assert.equal(result.data.reviewStatus, 'pending_guest_review');
+  assert.equal(createdRecords.get(requestId).payment, config.paymentLabels.guest);
+  const paymentField = schema.find(field => field.field_id === config.fieldIds.payment);
+  paymentField.property.options = paymentField.property.options.filter(option => option.name !== config.paymentLabels.guest);
+  assert.throws(() => recordFields(validated, schema), /đang được cập nhật/);
 });
 
 test('group registrations require and save their companion list in the matching Lark field', async () => {

@@ -6,6 +6,7 @@
       { id: 'dinner', value: 'Chỉ tham gia tiệc tối (18h00 - 21h00)', label: 'Chỉ tham gia tiệc tối', price: 499000 }
     ],
     invoiceTypes: ['Có. Xuất hoá đơn công ty', 'Có. Xuất hoá đơn cá nhân', 'Không'],
+    partnerCodesEnabled: false,
     receiptFieldId: 'fld1O49NDC',
     portraitFieldId: 'fldT5iX3Qd',
     maxReceiptBytes: 2 * 1024 * 1024,
@@ -35,9 +36,10 @@
     ],
     paymentLabels: {
       paid: 'Tôi đã chuyển khoản phí tham dự',
-      guest: 'Tôi là khách mời / diễn giả / đối tác (không cần thanh toán)',
+      guest: 'Yêu cầu miễn phí · Chờ BTC đối chiếu danh sách mời',
       bulk: 'Tôi đăng ký trên 5 vé và chờ Ban tổ chức liên hệ'
     },
+    legacyGuestPaymentLabel: 'Tôi là khách mời / diễn giả / đối tác (không cần thanh toán)',
     fieldIds: {
       name: 'fld2hJoYwG', phone: 'fldYGMiTgF', email: 'fldzHB6qIr',
       company: 'fldBf5wvXt', title: 'fld5XBBP7C', companySize: 'fldgH4L5HI',

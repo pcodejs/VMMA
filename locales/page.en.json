@@ -451,5 +451,19 @@
   "Chân dung Nguyễn Văn Chương": "Portrait of Nguyễn Văn Chương",
   "Xem hồ sơ Nguyễn Văn Chương": "View Nguyễn Văn Chương’s profile",
   "Chân dung Phạm Lê Nhật Quang": "Portrait of Phạm Lê Nhật Quang",
-  "Xem hồ sơ Phạm Lê Nhật Quang": "View Phạm Lê Nhật Quang’s profile"
+  "Xem hồ sơ Phạm Lê Nhật Quang": "View Phạm Lê Nhật Quang’s profile",
+  "Giai đoạn phát triển doanh nghiệp *": "Business development stage *",
+  "Chương trình tham dự *": "Attendance programme *",
+  "Diện đăng ký *": "Registration category *",
+  "Đại biểu đăng ký vé": "Ticketed delegate",
+  "Khách mời / diễn giả / đối tác": "Invited guest / Speaker / Partner",
+  "Diện khách mời cần được Ban Tổ chức đối chiếu danh sách mời. Gửi yêu cầu chưa đồng nghĩa với việc được miễn phí; Ban Tổ chức sẽ thông báo kết quả và phạm vi tham dự.": "Guest requests are subject to verification against the invitation list. Submitting a request does not confirm complimentary admission; the organisers will confirm eligibility and the programme covered.",
+  "Yêu cầu miễn phí · Chờ BTC xét duyệt": "Complimentary admission requested · Awaiting review",
+  "Yêu cầu miễn phí · Chờ BTC đối chiếu danh sách mời": "Complimentary admission requested · Awaiting invitation-list verification",
+  "Gửi yêu cầu xét duyệt khách mời": "Request guest admission",
+  "Gửi yêu cầu xét duyệt": "Submit for review",
+  "Ban Tổ chức sẽ đối chiếu họ tên, số điện thoại và email với danh sách mời, đồng thời xác nhận chương trình được tham dự. Bạn chưa cần chuyển khoản ở bước này.": "The organisers will check your name, phone number and email against the invitation list and confirm which programme you may attend. No payment is required at this stage.",
+  "Đã tiếp nhận yêu cầu xét duyệt": "Your request has been received",
+  "Yêu cầu của bạn đang chờ Ban Tổ chức đối chiếu danh sách mời. Quyền tham dự miễn phí và chương trình được tham dự chỉ có hiệu lực khi Ban Tổ chức gửi xác nhận chính thức.": "Your request is awaiting verification against the invitation list. Complimentary admission and the programme covered will be confirmed only when you receive official approval from the organisers.",
+  "Mã đối tác đang tạm ngừng áp dụng. Vui lòng xóa mã để tiếp tục với giá vé hiện tại.": "Partner codes are temporarily unavailable. Please remove the code to continue at the current ticket prices."
 }

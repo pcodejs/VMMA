@@ -446,3 +446,12 @@ html.intro-pending{overflow:hidden}
 @keyframes crystal-glow-flow{0%{transform:translate3d(-2%,1%,0);opacity:.55}100%{transform:translate3d(2%,-1%,0);opacity:.9}}
 @media(max-width:720px){.hero-crystal-flow>svg{opacity:.17;filter:blur(32px)}.crystal-flow-sheen,.crystal-flow-glow{filter:blur(24px)}}
 @media(prefers-reduced-motion:reduce){.hero-crystal-flow>svg,.crystal-flow-sheen,.crystal-flow-glow{animation:none;transform:none}}
+
+/* The mobile navigation keeps its own quiet opening transition. */
+@media (max-width:720px) {
+  .site-header .main-nav { display:flex; flex-direction:column; align-items:stretch; gap:0; visibility:hidden; opacity:0; transform:translateY(-6px); pointer-events:none; transition:opacity 160ms ease-out, transform 160ms ease-out, visibility 160ms; }
+  .site-header .main-nav.is-open { visibility:visible; opacity:1; transform:translateY(0); pointer-events:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-header .main-nav, .registration-select-trigger svg { transition:none; }
+}

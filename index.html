@@ -28,22 +28,23 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=zalo-feedback-20261107">
+  <link rel="stylesheet" href="styles.css?v=menu-polish-20261201">
   <link rel="stylesheet" href="sections.css?v=footer-polish-20261109">
   <link rel="stylesheet" href="hero-v2.css?v=zalo-feedback-20261107">
   <link rel="stylesheet" href="takeaways.css?v=grouped-copy-preview">
   <link rel="stylesheet" href="portfolio-update.css?v=zalo-feedback-20261107">
   <link rel="stylesheet" href="sponsors.css?v=zalo-update-20261201">
-  <link rel="stylesheet" href="registration.css?v=zalo-update-20261201">
+  <link rel="stylesheet" href="registration.css?v=menu-polish-20261201">
   <link rel="stylesheet" href="i18n.css?v=ui-refinement-20261112">
   <link rel="stylesheet" href="refinement.css?v=zalo-update-20261201">
   <script src="content.js?v=zalo-update-20261201" defer></script>
-  <script src="translations.en.js?v=zalo-update-20261201" defer></script>
+  <script src="translations.en.js?v=menu-polish-20261201" defer></script>
   <script src="i18n.js?v=language-polish-20261109" defer></script>
   <script src="disclosure-motion.js?v=disclosure-motion-20261118" defer></script>
-  <script src="registration-config.js?v=program-prices-20261201" defer></script>
-  <script src="app.js?v=zalo-update-20261201" defer></script>
-  <script src="registration.js?v=zalo-update-20261201" defer></script>
+  <script src="registration-config.js?v=menu-polish-20261201" defer></script>
+  <script src="app.js?v=menu-polish-20261201" defer></script>
+  <script src="registration-select.js?v=menu-polish-20261201" defer></script>
+  <script src="registration.js?v=menu-polish-20261201" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Đến nội dung chính</a>
@@ -368,7 +369,7 @@
           </label>
           <label class="registration-field"><span>Quy mô công ty *</span><select name="companySize" required><option value="">Vui lòng lựa chọn</option></select></label>
           <label class="registration-field registration-field-wide" id="registration-title-other" hidden><span>Chức danh khác *</span><input name="titleOther" autocomplete="organization-title" maxlength="200" disabled></label>
-          <label class="registration-field"><span>Giai đoạn nào mô tả đúng nhất công ty của bạn? *</span><select name="stage" required><option value="">Vui lòng lựa chọn</option></select></label>
+          <label class="registration-field"><span>Giai đoạn phát triển doanh nghiệp *</span><select name="stage" required><option value="">Vui lòng lựa chọn</option></select></label>
           <label class="registration-field"><span>Lĩnh vực hoạt động *</span><select name="industry" required><option value="">Vui lòng lựa chọn</option></select></label>
           <label class="registration-field registration-field-wide" id="registration-industry-other" hidden><span>Lĩnh vực hoạt động khác *</span><input name="industryOther" maxlength="200" disabled></label>
         </div>
@@ -384,12 +385,13 @@
         <fieldset class="registration-group">
           <legend>Vé tham dự</legend>
         <div class="registration-fields">
-          <label class="registration-field"><span>Hình thức tham dự *</span><select name="attendeeType" required><option value="paid">Đại biểu tham dự · Theo chương trình lựa chọn</option><option value="guest">Khách mời / diễn giả / đối tác · Miễn phí</option></select></label>
-          <label class="registration-field"><span>Chương trình bạn muốn tham dự *</span><select name="program" required><option value="">Vui lòng lựa chọn</option></select></label>
+          <label class="registration-field registration-field-wide"><span>Chương trình tham dự *</span><select name="program" required><option value="">Vui lòng lựa chọn</option></select></label>
+          <label class="registration-field"><span>Diện đăng ký *</span><select name="attendeeType" required aria-describedby="registration-guest-note"><option value="paid">Đại biểu đăng ký vé</option><option value="guest">Khách mời / diễn giả / đối tác</option></select></label>
           <label class="registration-field"><span>Số lượng vé đăng ký *</span><select name="quantity" required><option value="">Vui lòng lựa chọn</option></select><small>Trên 5 vé, Ban Tổ chức sẽ liên hệ trao đổi giá ưu đãi.</small></label>
           <label class="registration-field registration-field-wide" id="registration-companions" hidden><span>Danh sách người đăng kí cùng bạn *</span><textarea name="companions" rows="3" maxlength="2000" aria-describedby="registration-companions-help" disabled></textarea><small id="registration-companions-help">Ghi rõ họ tên và chức danh (nếu có) của từng người đi cùng, mỗi người một dòng.</small></label>
-          <label class="registration-field registration-field-wide"><span>Mã đối tác (nếu có)</span><div class="discount-code-row"><input id="discount-code" name="inviteCode" maxlength="32" autocomplete="off" aria-describedby="discount-code-help discount-code-status"><button class="button button-outline" id="discount-check-button" type="button">Kiểm tra mã</button></div><small id="discount-code-help">Mã giúp Ban Tổ chức ghi nhận đơn vị giới thiệu. Phí tham dự áp dụng theo chương trình bạn chọn.</small><small id="discount-code-status" class="discount-status" role="status" aria-live="polite"></small></label>
+          <label class="registration-field registration-field-wide" id="registration-partner-code" hidden><span>Mã đối tác (nếu có)</span><div class="discount-code-row"><input id="discount-code" name="inviteCode" disabled maxlength="32" autocomplete="off" aria-describedby="discount-code-help discount-code-status"><button class="button button-outline" id="discount-check-button" type="button" disabled>Kiểm tra mã</button></div><small id="discount-code-help">Mã giúp Ban Tổ chức ghi nhận đơn vị giới thiệu. Phí tham dự áp dụng theo chương trình bạn chọn.</small><small id="discount-code-status" class="discount-status" role="status" aria-live="polite"></small></label>
         </div>
+          <p id="registration-guest-note" class="registration-review-note" hidden>Diện khách mời cần được Ban Tổ chức đối chiếu danh sách mời. Gửi yêu cầu chưa đồng nghĩa với việc được miễn phí; Ban Tổ chức sẽ thông báo kết quả và phạm vi tham dự.</p>
           <p id="registration-price-preview" class="registration-price-preview" role="status" aria-live="polite"></p>
         </fieldset>
         <fieldset class="registration-group registration-portrait-group"><legend>Ảnh cá nhân (không bắt buộc)</legend><label class="registration-field" for="registration-portrait">Ảnh dùng trên thư xác nhận<input id="registration-portrait" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="registration-portrait-help"><small id="registration-portrait-help">Bạn có thể gửi một ảnh chân dung JPG, PNG hoặc WEBP, tối đa 2 MB, để Ban Tổ chức làm thư xác nhận.</small></label></fieldset>
@@ -451,7 +453,7 @@
     </div>
     <div id="registration-success" class="registration-success" hidden>
       <h3 id="registration-success-title" tabindex="-1">Đã gửi đăng ký</h3>
-      <p>Ban Tổ chức đã tiếp nhận thông tin của bạn. Đăng ký được xác nhận khi bạn nhận được email xác nhận chính thức từ Ban Tổ chức.</p>
+      <p id="registration-success-message">Ban Tổ chức đã tiếp nhận thông tin của bạn. Đăng ký được xác nhận khi bạn nhận được email xác nhận chính thức từ Ban Tổ chức.</p>
       <div class="registration-actions"><button class="button button-primary" type="button" data-registration-close>Hoàn tất</button></div>
     </div>
     <p id="registration-status" class="registration-status" role="status" aria-live="polite"></p>

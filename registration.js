@@ -190,7 +190,7 @@
     discountLookupSequence++;
     discountLookupController?.abort();
     discountLookupPending = false;
-    discountCheckButton.disabled = false;
+    discountCheckButton.disabled = !config.partnerCodesEnabled;
     discountCheckButton.setAttribute('aria-busy', 'false');
   }
 
@@ -202,7 +202,7 @@
   }
 
   async function lookupDiscount() {
-    if (busy) return;
+    if (busy || !config.partnerCodesEnabled) return;
     cancelDiscountLookup();
     discountCodeStatus.removeAttribute('data-i18n-en');
     const code = discountCodeInput.value.trim();
@@ -235,12 +235,15 @@
     } finally {
       if (sequence === discountLookupSequence) {
         discountLookupPending = false;
-        discountCheckButton.disabled = false;
+        discountCheckButton.disabled = !config.partnerCodesEnabled;
         discountCheckButton.setAttribute('aria-busy', 'false');
       }
     }
   }
 
+  document.querySelector('#registration-partner-code').hidden = !config.partnerCodesEnabled;
+  discountCodeInput.disabled = !config.partnerCodesEnabled;
+  discountCheckButton.disabled = !config.partnerCodesEnabled;
   discountCodeInput.addEventListener('input', () => {
     cancelDiscountLookup();
     discountCodeStatus.removeAttribute('data-i18n-en');
@@ -325,14 +328,17 @@
   const program = form.elements.namedItem('program');
   config.programs.forEach(choice => program.add(new Option(`${choice.label} · ${new Intl.NumberFormat('vi-VN').format(choice.price)}đ/vé`, choice.value)));
   function updatePricePreview() {
+    const guest = form.elements.namedItem('attendeeType').value === 'guest';
+    document.querySelector('#registration-guest-note').hidden = !guest;
     const choice = config.programs.find(item => item.value === program.value);
     const count = config.quantities.indexOf(quantity.value) + 1;
     const preview = document.querySelector('#registration-price-preview');
-    preview.textContent = !choice ? '' : form.elements.namedItem('attendeeType').value === 'guest' ? i18n.t(config.paymentLabels.guest) : count === 6 ? i18n.t('Trên 5 vé, Ban Tổ chức sẽ liên hệ trao đổi giá ưu đãi.') : `${i18n.t(choice.label)} · ${money(choice.price)}${i18n.t('/vé')}${count > 0 ? ` × ${count} = ${money(choice.price * count)}` : ''}`;
+    preview.textContent = !choice ? '' : guest ? i18n.t('Yêu cầu miễn phí · Chờ BTC xét duyệt') : count === 6 ? i18n.t('Trên 5 vé, Ban Tổ chức sẽ liên hệ trao đổi giá ưu đãi.') : `${i18n.t(choice.label)} · ${money(choice.price)}${i18n.t('/vé')}${count > 0 ? ` × ${count} = ${money(choice.price * count)}` : ''}`;
   }
   program.addEventListener('change', updatePricePreview);
   quantity.addEventListener('change', updatePricePreview);
   form.elements.namedItem('attendeeType').addEventListener('change', updatePricePreview);
+  window.VMAA_SELECTS.enhance(form);
   const companions = form.elements.namedItem('companions');
   function updateCompanions() {
     const needsList = Boolean(quantity.value) && quantity.value !== config.quantities[0];
@@ -497,8 +503,8 @@
     dialog.querySelectorAll('[data-registration-action]').forEach(button => { button.disabled = value; });
     receiptInput.disabled = value;
     portraitInput.disabled = value;
-    discountCodeInput.disabled = value;
-    discountCheckButton.disabled = value || discountLookupPending;
+    discountCodeInput.disabled = value || !config.partnerCodesEnabled;
+    discountCheckButton.disabled = value || !config.partnerCodesEnabled || discountLookupPending;
     updateInvoiceFields();
     if (message !== undefined) status.textContent = message;
   }
@@ -567,10 +573,12 @@
         paymentDiscount.textContent = '';
       }
       const needsPayment = details.amount > 0;
-      document.querySelector('#payment-title').textContent = needsPayment ? 'Thanh toán và xác nhận' : 'Xác nhận thông tin tham dự';
+      const pendingGuest = details.reviewStatus === 'pending_guest_review';
+      document.querySelector('#payment-title').textContent = needsPayment ? 'Thanh toán và xác nhận' : pendingGuest ? 'Gửi yêu cầu xét duyệt khách mời' : 'Xác nhận thông tin tham dự';
+      document.querySelector('#registration-submit').textContent = pendingGuest ? 'Gửi yêu cầu xét duyệt' : 'Gửi đăng ký';
       document.querySelector('#payment-transfer').hidden = !needsPayment;
       document.querySelector('#payment-exemption').hidden = needsPayment;
-      document.querySelector('#payment-exemption').textContent = details.paymentLabel;
+      document.querySelector('#payment-exemption').textContent = pendingGuest ? 'Ban Tổ chức sẽ đối chiếu họ tên, số điện thoại và email với danh sách mời, đồng thời xác nhận chương trình được tham dự. Bạn chưa cần chuyển khoản ở bước này.' : details.paymentLabel;
       const qrImage = document.querySelector('#payment-qr');
       if (details.qrDataURL) qrImage.src = details.qrDataURL;
       else qrImage.removeAttribute('src');
@@ -618,6 +626,8 @@
       status.textContent = 'Đang gửi đăng ký tới Ban Tổ chức…';
       const result = await post('/api/register', { ...currentData, requestId, paymentConfirmed: confirmation.checked, receiptHandle: needsPayment ? receiptHandle : undefined, portraitHandle: portraitInput.files[0] ? portraitHandle : undefined });
       if (result.success !== true) throw new Error('Chưa xác nhận được kết quả gửi đăng ký. Vui lòng thử lại.');
+      document.querySelector('#registration-success-title').textContent = result.reviewStatus === 'pending_guest_review' ? 'Đã tiếp nhận yêu cầu xét duyệt' : 'Đã gửi đăng ký';
+      document.querySelector('#registration-success-message').textContent = result.reviewStatus === 'pending_guest_review' ? 'Yêu cầu của bạn đang chờ Ban Tổ chức đối chiếu danh sách mời. Quyền tham dự miễn phí và chương trình được tham dự chỉ có hiệu lực khi Ban Tổ chức gửi xác nhận chính thức.' : 'Ban Tổ chức đã tiếp nhận thông tin của bạn. Đăng ký được xác nhận khi bạn nhận được email xác nhận chính thức từ Ban Tổ chức.';
       completed = true;
       clearReceipt();
       showStep('success');
