@@ -1479,3 +1479,12 @@ dialog#info-dialog { width: min(800px, calc(100% - 32px)); max-height: calc(100d
 #main .agenda .agenda-objectives > summary { border: 0; }
 #main .partners .communication-grid h4 { margin-bottom: 8px; }
 #main .partners .communication-grid article > .micro { margin-bottom: 16px; }
+
+/* Keep the final moderator profile balanced with the two-column speaker grid. */
+@media (min-width: 851px) {
+  #main .portfolio-speakers .speaker-list-confirmed > .speaker-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 24px) / 2);
+    justify-self: center;
+  }
+}

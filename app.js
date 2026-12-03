@@ -112,11 +112,7 @@
         <div class="agenda-session">
           <h3>${escape(row.title)}</h3>
           ${row.detail ? `<p class="agenda-translation">${escape(row.detail)}</p>` : ''}
-          ${row.objectives?.length ? `
-            <details class="agenda-objectives">
-              <summary><span class="agenda-format">${[...new Set([row.kind, row.format].filter(Boolean))].map(escape).join(' · ')}</span><span class="agenda-detail-label">Xem mục tiêu phiên</span></summary>
-              <ul>${row.objectives.map(objective => `<li>${escape(objective)}</li>`).join('')}</ul>
-            </details>` : `<p class="agenda-format">${[...new Set([row.kind, row.format].filter(Boolean))].map(escape).join(' · ')}</p>`}
+          <p class="agenda-format">${[...new Set([row.kind, row.format].filter(Boolean))].map(escape).join(' · ')}</p>
         </div>
       </article>`).join('');
   }
@@ -155,10 +151,10 @@
   const icsEscape = value => String(value).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
   const icsDate = value => new Date(value).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   function downloadCalendar() {
-    const description = `${t('Khơi thông nguồn lực. Kiến tạo tăng trưởng mới.')} ${t(content.event.venue || content.event.location)} ${t(content.tickets.note)} ${t('Liên hệ')} ${content.contact.name}: ${content.contact.phone} · ${content.links.contactEmail}. ${t('Thông tin xác nhận tham dự do Ban Tổ chức gửi qua email.')}`;
+    const description = `${t('Khơi thông nguồn lực. Kiến tạo tăng trưởng mới.')} ${[t(content.event.venue || content.event.location), t(content.event.address)].filter(Boolean).join(', ')} ${t(content.tickets.note)} ${t('Liên hệ')} ${content.contact.name}: ${content.contact.phone} · ${content.links.contactEmail}. ${t('Thông tin xác nhận tham dự do Ban Tổ chức gửi qua email.')}`;
     const events = [{id:'forum',name:content.event.name,start:content.event.start,end:content.event.end}];
     if(content.event.dinnerStart && content.event.dinnerEnd) events.push({id:'dinner',name:'Tiệc ra mắt và kết nối cộng đồng M&A Miền Trung',start:content.event.dinnerStart,end:content.event.dinnerEnd});
-    const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//VMAA//Central Vietnam Forum 2026//${i18n.language.toUpperCase()}`,'CALSCALE:GREGORIAN','METHOD:PUBLISH',...events.flatMap(event => ['BEGIN:VEVENT',`UID:vmaa-mientrung-2026-${event.id}@vmaa-forum.local`,`DTSTAMP:${icsDate(new Date())}`,`DTSTART:${icsDate(event.start)}`,`DTEND:${icsDate(event.end)}`,`SUMMARY:${icsEscape(t(event.name))}`,`LOCATION:${icsEscape(t(content.event.venue || content.event.location))}`,`DESCRIPTION:${icsEscape(description)}`,'STATUS:TENTATIVE','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY',`DESCRIPTION:${icsEscape(t(event.name))}`,'END:VALARM','END:VEVENT']),'END:VCALENDAR'];
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//VMAA//Central Vietnam Forum 2026//${i18n.language.toUpperCase()}`,'CALSCALE:GREGORIAN','METHOD:PUBLISH',...events.flatMap(event => ['BEGIN:VEVENT',`UID:vmaa-mientrung-2026-${event.id}@vmaa-forum.local`,`DTSTAMP:${icsDate(new Date())}`,`DTSTART:${icsDate(event.start)}`,`DTEND:${icsDate(event.end)}`,`SUMMARY:${icsEscape(t(event.name))}`,`LOCATION:${icsEscape([t(content.event.venue || content.event.location), t(content.event.address)].filter(Boolean).join(', '))}`,`DESCRIPTION:${icsEscape(description)}`,'STATUS:TENTATIVE','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY',`DESCRIPTION:${icsEscape(t(event.name))}`,'END:VALARM','END:VEVENT']),'END:VCALENDAR'];
     // RFC 5545: fold long UTF-8 content lines at 75 octets, without splitting code points.
     const foldLine = line => { const encoder = new TextEncoder(); let result = '', part = ''; for(const char of line) { if(encoder.encode(part + char).length > 75) { result += part + '\r\n'; part = ' '; } part += char; } return result + part; };
     const blob = new Blob([lines.map(foldLine).join('\r\n')+'\r\n'], {type:'text/calendar;charset=utf-8'});
@@ -194,7 +190,7 @@
 
 
   let selectedTicketProgram = window.VMAA_REGISTRATION_CONFIG.programs[0];
-  const ticketMoney = value => new Intl.NumberFormat(i18n.locale, { style:'currency', currency:content.tickets.currency }).format(value);
+  const ticketMoney = value => value === 0 ? t('Miễn phí') : new Intl.NumberFormat(i18n.locale, { style:'currency', currency:content.tickets.currency }).format(value);
   function selectTicketProgram(program) {
     selectedTicketProgram = program;
     $('#ticket-price').textContent = ticketMoney(program.price);
@@ -216,6 +212,7 @@
   $('#ticket-dinner-note').textContent = content.tickets.dinnerNote;
   $('#registration-fee-price').textContent = content.tickets.registrationPrice;
   $('#registration-fee-dinner').textContent = content.tickets.registrationDinner;
+  $$('[data-event-address]').forEach(element => { element.textContent = content.event.address; });
   if (content.event.venue) {
     $$('[data-event-venue]').forEach(element => { element.textContent = content.event.venue; });
   }
@@ -293,9 +290,8 @@
   }
 
   function updateCurrency() {
-    const format = value => new Intl.NumberFormat(i18n.locale, { style: 'currency', currency: content.tickets.currency }).format(value);
     selectTicketProgram(selectedTicketProgram);
-    $$('#ticket-options strong').forEach((node, index) => { node.textContent = format(window.VMAA_REGISTRATION_CONFIG.programs[index].price); });
+    $$('#ticket-options strong').forEach((node, index) => { node.textContent = ticketMoney(window.VMAA_REGISTRATION_CONFIG.programs[index].price); });
     content.sponsorship?.tiers.forEach((tier, index) => {
       const price = $$('.tier-price')[index];
       if (price) price.textContent = sponsorshipPrice(tier);

@@ -2,8 +2,8 @@
   const config = {
     programs: [
       { id: 'combo', value: 'Tham gia hội nghị (13h30 - 17h30) và tiệc tối (18h00 - 21h00)', label: 'Diễn đàn & tiệc tối', price: 699000 },
-      { id: 'forum', value: 'Chỉ tham gia phiên hội nghị: 13h30 - 17h30 ', label: 'Chỉ tham gia Diễn đàn', price: 299000 },
-      { id: 'dinner', value: 'Chỉ tham gia tiệc tối (18h00 - 21h00)', label: 'Chỉ tham gia tiệc tối', price: 499000 }
+      { id: 'forum', value: 'Chỉ tham gia phiên hội nghị: 13h30 - 17h30 ', label: 'Chỉ tham gia Diễn đàn', price: 0 },
+      { id: 'dinner', value: 'Chỉ tham gia tiệc tối (18h00 - 21h00)', label: 'Chỉ tham gia tiệc tối', price: 699000 }
     ],
     invoiceTypes: ['Có. Xuất hoá đơn công ty', 'Có. Xuất hoá đơn cá nhân', 'Không'],
     partnerCodesEnabled: false,
@@ -29,13 +29,14 @@
       'Đơn vị tư vấn M&A, luật, kiểm toán, định giá',
       'Khác'
     ],
-    quantities: ['1 vé', '2 vé', '3 vé', '4 vé', '5 vé', 'Trên 5 vé (Liên hệ Ban tổ chức để nhận giá ưu đãi)'],
+    quantities: ['1 vé', '2 vé', '3 vé', '4 vé', '5 vé'],
     privacyConsents: [
       'Tôi đồng ý để BTC sử dụng thông tin của tôi cho mục đích đăng ký và liên hệ về sự kiện.',
       'Tôi đồng ý để BTC sử dụng thông tin của tôi, bao gồm việc kết nối với các đối tác của chương trình.'
     ],
     paymentLabels: {
       paid: 'Tôi đã chuyển khoản phí tham dự',
+      forum: 'Diễn đàn miễn phí · Chờ BTC xác nhận',
       guest: 'Yêu cầu miễn phí · Chờ BTC đối chiếu danh sách mời',
       bulk: 'Tôi đăng ký trên 5 vé và chờ Ban tổ chức liên hệ'
     },

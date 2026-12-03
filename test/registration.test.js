@@ -170,16 +170,21 @@ test('all ticket quantities calculate on the server', () => {
   for (let i = 0; i < 5; i++) assert.equal(validateRegistration(attendee({ quantity: config.quantities[i], amount: 0 })).amount, (i + 1) * 699000);
 });
 
-test('all three programme prices reach an independently decoded QR and the exact Lark choice', async () => {
-  for (const [index, expected] of [[0, 1398000], [1, 598000], [2, 998000]]) {
+test('free forum skips QR while both dinner programmes decode to the correct price and Lark choice', async () => {
+  for (const [index, expected] of [[0, 1398000], [1, 0], [2, 1398000]]) {
     const data = attendee({ program: config.programs[index].value, amount: 1, unitPrice: 1 });
     const payment = await invoke('payment', data);
     assert.equal(payment.status, 200);
     assert.equal(payment.data.amount, expected);
-    const png = PNG.sync.read(Buffer.from(payment.data.qrDataURL.split(',')[1], 'base64'));
-    const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
-    assert.ok(decoded);
-    assert.equal(fields(decoded.data)['54'], String(expected));
+    if (expected === 0) {
+      assert.equal(payment.data.qrDataURL, null);
+      assert.equal(payment.data.reviewStatus, 'pending_forum_review');
+    } else {
+      const png = PNG.sync.read(Buffer.from(payment.data.qrDataURL.split(',')[1], 'base64'));
+      const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+      assert.ok(decoded);
+      assert.equal(fields(decoded.data)['54'], String(expected));
+    }
     const { validateRegistration, recordFields } = require('../lib/registration');
     const mapped = recordFields(validateRegistration(data), schema);
     assert.equal(mapped.program, config.programs[index].value);
@@ -250,7 +255,8 @@ test('guest requests remain pending and save a distinct review choice without mo
   assert.equal(createdRecords.get(requestId).payment, config.paymentLabels.guest);
   const paymentField = schema.find(field => field.field_id === config.fieldIds.payment);
   paymentField.property.options = paymentField.property.options.filter(option => option.name !== config.paymentLabels.guest);
-  assert.throws(() => recordFields(validated, schema), /đang được cập nhật/);
+  assert.equal(recordFields(validated, schema).payment, config.paymentLabels.guest);
+  assert.throws(() => recordFields({ ...validated, payment: 'Arbitrary unapproved status' }, schema), /đang được cập nhật/);
 });
 
 test('group registrations require and save their companion list in the matching Lark field', async () => {
@@ -378,17 +384,41 @@ test('company invoice fields and additional notes are saved together in the exis
   assert.throws(() => validateRegistration(attendee({ ...invoice, invoiceInfo: 'x'.repeat(1950) })), /quá dài/);
 });
 
-test('guest and bulk registrations skip the transfer and keep the correct Lark status', async () => {
-  for (const override of [{ attendeeType: 'guest' }, { quantity: config.quantities[5] }]) {
-    const payment = await invoke('payment', attendee(override));
-    assert.equal(payment.status, 200);
-    assert.equal(payment.data.amount, 0);
-    assert.equal(payment.data.qrDataURL, null);
-    const registration = await invoke('register', attendee({ ...override, requestId: override.attendeeType ? requestId : 'ed237ded-4e93-4a92-8a14-18b3bda12346' }));
-    assert.equal(registration.status, 200);
+test('free forum registration saves its own review status without payment or guest exemption', async () => {
+  const data = attendee({ program: config.programs[1].value, attendeeType: 'guest', amount: 999999, paymentConfirmed: false });
+  const payment = await invoke('payment', data);
+  assert.equal(payment.status, 200);
+  assert.equal(payment.data.amount, 0);
+  assert.equal(payment.data.qrDataURL, null);
+  assert.equal(payment.data.reviewStatus, 'pending_forum_review');
+  const result = await invoke('register', data);
+  assert.equal(result.status, 200);
+  assert.equal(createdRecords.get(requestId).payment, config.paymentLabels.forum);
+  assert.equal(createdRecords.get(requestId)[receiptFieldName], undefined);
+});
+
+test('removed bulk quantity and blank submissions cannot create Lark records', async () => {
+  for (const data of [{}, attendee({ quantity: 'Trên 5 vé (Liên hệ Ban tổ chức để nhận giá ưu đãi)' })]) {
+    const result = await invoke('register', data);
+    assert.equal(result.status, 400);
   }
-  assert.equal([...createdRecords.values()][0].payment, config.paymentLabels.guest);
-  assert.equal([...createdRecords.values()][1].payment, config.paymentLabels.bulk);
+  assert.equal(createdRecords.size, 0);
+  assert.equal(requests.length, 0);
+});
+
+test('only server-owned review statuses can be introduced when saving to the current Lark schema', async () => {
+  schema.find(field => field.field_id === config.fieldIds.payment).property.options = [config.paymentLabels.paid, config.legacyGuestPaymentLabel].map(name => ({name}));
+  const data = attendee({ program: config.programs[1].value });
+  const payment = await invoke('payment', data);
+  assert.equal(payment.status, 200);
+  assert.equal(payment.data.qrDataURL, null);
+  assert.equal(createdRecords.size, 0);
+  const result = await invoke('register', data);
+  assert.equal(result.status, 200);
+  assert.equal(createdRecords.get(requestId).payment, config.paymentLabels.forum);
+  assert.equal(requests.some(request => request.options.method === 'PUT'), false);
+  const { validateRegistration, recordFields } = require('../lib/registration');
+  assert.throws(() => recordFields({ ...validateRegistration(data), payment: 'Unexpected choice' }, schema), /đang được cập nhật/);
 });
 
 test('a normal registration requires an explicit transfer confirmation', async () => {

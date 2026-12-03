@@ -1,4 +1,4 @@
-/* Updated from Nguyễn Thị Ích’s private Zalo messages, supplied logo folders and agenda on 1 December 2026. */
+/* Updated from Nguyễn Thị Ích’s Zalo messages and attachments on 3 December 2026. */
 window.VMAA_CONTENT = {
   "event": {
     "name": "Diễn đàn M&A Miền Trung 2026",
@@ -9,7 +9,7 @@ window.VMAA_CONTENT = {
     "registrationDeadline": null,
     "dinnerStart": "2026-12-13T18:00:00+07:00",
     "dinnerEnd": "2026-12-13T21:00:00+07:00",
-    "address": "192 Võ Nguyên Giáp, Phường An Hải, Thành phố Đà Nẵng"
+    "address": "Số 192 Võ Nguyên Giáp, phường An Hải, TP. Đà Nẵng."
   },
   "links": {
     "registration": "",
@@ -89,6 +89,15 @@ window.VMAA_CONTENT = {
       "image": "assets/speakers/pham-le-nhat-quang-studio-20261201.webp",
       "bio": "Phụ trách tại Investment Committee, ABB Private Equity. Tham gia Phiên thảo luận 2 về chiến lược vốn cho tăng trưởng.",
       "imageStyle": "editorial"
+    },
+    {
+      "name": "Phạm Minh Khánh",
+      "title": "Founder & Strategic Director",
+      "organization": "WD Capital",
+      "forumRole": "Người điều phối (Moderator)",
+      "image": "assets/speakers/pham-minh-khanh-studio-20261203.webp",
+      "imageStyle": "editorial",
+      "bio": "Nhà sáng lập và Giám đốc Chiến lược WD Capital. Người điều phối tại Diễn đàn M&A Miền Trung 2026."
     }
   ],
   "partners": [
@@ -121,6 +130,11 @@ window.VMAA_CONTENT = {
       "name": "JCI Việt Nam",
       "tier": "strategic",
       "logo": "assets/partners/jci-vietnam-20261201.webp"
+    },
+    {
+      "name": "IPA Đà Nẵng",
+      "tier": "strategic",
+      "logo": "assets/partners/ipa-da-nang-20261203.webp"
     },
     {
       "name": "LLEAD Capital",
@@ -211,10 +225,10 @@ window.VMAA_CONTENT = {
   "tickets": {
     "price": 699000,
     "currency": "VND",
-    "note": "Chọn chương trình phù hợp: Diễn đàn & tiệc tối 699.000đ/vé; chỉ Diễn đàn 299.000đ/vé; chỉ tiệc tối 499.000đ/vé. Khách mời, diễn giả và đối tác được miễn phí. Đăng ký trên 5 vé, vui lòng liên hệ Ban Tổ chức.",
+    "note": "Tham gia Diễn đàn: miễn phí. Tham gia tiệc tối: 699.000đ/vé. Mọi đăng ký đều được Ban Tổ chức xét duyệt và xác nhận qua email.",
     "dinnerNote": "Tiệc ra mắt và kết nối cộng đồng M&A Miền Trung diễn ra từ 18:00–21:00 cùng ngày.",
-    "registrationPrice": "Diễn đàn & tiệc tối: 699.000đ/vé. Chỉ Diễn đàn: 299.000đ/vé. Chỉ tiệc tối: 499.000đ/vé.",
-    "registrationDinner": "Diễn đàn: 13:30–17:30. Tiệc tối: 18:00–21:00. Chọn phần chương trình bạn muốn tham dự để nhận QR đúng số tiền."
+    "registrationPrice": "Tham gia Diễn đàn: miễn phí. Tham gia tiệc tối: 699.000đ/vé.",
+    "registrationDinner": "Diễn đàn: 13:30–17:30. Tiệc tối: 18:00–21:00. Khách chỉ tham gia Diễn đàn không cần chuyển khoản."
   },
   "agenda": [
     {

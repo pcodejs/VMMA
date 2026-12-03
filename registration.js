@@ -326,14 +326,19 @@
   title.addEventListener('change', updateTitleOther);
   const quantity = form.elements.namedItem('quantity');
   const program = form.elements.namedItem('program');
-  config.programs.forEach(choice => program.add(new Option(`${choice.label} · ${new Intl.NumberFormat('vi-VN').format(choice.price)}đ/vé`, choice.value)));
+  config.programs.forEach(choice => program.add(new Option(`${choice.label} · ${choice.price === 0 ? 'Miễn phí' : `${new Intl.NumberFormat('vi-VN').format(choice.price)}đ/vé`}`, choice.value)));
   function updatePricePreview() {
-    const guest = form.elements.namedItem('attendeeType').value === 'guest';
-    document.querySelector('#registration-guest-note').hidden = !guest;
     const choice = config.programs.find(item => item.value === program.value);
+    const isFreeForum = choice?.price === 0;
+    const category = form.elements.namedItem('attendeeType');
+    if (isFreeForum && category.value !== 'paid') { category.value = 'paid'; category.dispatchEvent(new Event('change', { bubbles: true })); }
+    document.querySelector('#registration-attendee-type').hidden = isFreeForum;
+    document.querySelector('#registration-ticket-quantity').classList.toggle('registration-field-wide', isFreeForum);
+    const guest = !isFreeForum && category.value === 'guest';
+    document.querySelector('#registration-guest-note').hidden = !guest;
     const count = config.quantities.indexOf(quantity.value) + 1;
     const preview = document.querySelector('#registration-price-preview');
-    preview.textContent = !choice ? '' : guest ? i18n.t('Yêu cầu miễn phí · Chờ BTC xét duyệt') : count === 6 ? i18n.t('Trên 5 vé, Ban Tổ chức sẽ liên hệ trao đổi giá ưu đãi.') : `${i18n.t(choice.label)} · ${money(choice.price)}${i18n.t('/vé')}${count > 0 ? ` × ${count} = ${money(choice.price * count)}` : ''}`;
+    preview.textContent = !choice ? '' : isFreeForum ? i18n.t('Tham gia Diễn đàn: miễn phí. Không cần chuyển khoản; Ban Tổ chức sẽ xét duyệt và gửi email xác nhận.') : guest ? i18n.t('Yêu cầu miễn phí · Chờ BTC xét duyệt') : `${i18n.t(choice.label)} · ${money(choice.price)}${i18n.t('/vé')}${count > 0 ? ` × ${count} = ${money(choice.price * count)}` : ''}`;
   }
   program.addEventListener('change', updatePricePreview);
   quantity.addEventListener('change', updatePricePreview);
@@ -578,7 +583,7 @@
       document.querySelector('#registration-submit').textContent = pendingGuest ? 'Gửi yêu cầu xét duyệt' : 'Gửi đăng ký';
       document.querySelector('#payment-transfer').hidden = !needsPayment;
       document.querySelector('#payment-exemption').hidden = needsPayment;
-      document.querySelector('#payment-exemption').textContent = pendingGuest ? 'Ban Tổ chức sẽ đối chiếu họ tên, số điện thoại và email với danh sách mời, đồng thời xác nhận chương trình được tham dự. Bạn chưa cần chuyển khoản ở bước này.' : details.paymentLabel;
+      document.querySelector('#payment-exemption').textContent = pendingGuest ? 'Ban Tổ chức sẽ đối chiếu họ tên, số điện thoại và email với danh sách mời, đồng thời xác nhận chương trình được tham dự. Bạn chưa cần chuyển khoản ở bước này.' : details.reviewStatus === 'pending_forum_review' ? 'Diễn đàn miễn phí. Bạn không cần chuyển khoản; đăng ký sẽ được Ban Tổ chức xét duyệt và xác nhận qua email.' : details.paymentLabel;
       const qrImage = document.querySelector('#payment-qr');
       if (details.qrDataURL) qrImage.src = details.qrDataURL;
       else qrImage.removeAttribute('src');
