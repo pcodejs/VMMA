@@ -77,6 +77,14 @@
     playMotion(element, [{ opacity: .5, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }], 180);
   }
 
+  function showRequestError(message) {
+    status.textContent = message;
+    status.tabIndex = -1;
+    status.focus({ preventScroll: true });
+    status.scrollIntoView({ block: 'nearest', behavior: reducedMotion?.matches ? 'instant' : 'smooth' });
+    revealFeedback(status);
+  }
+
   reducedMotion?.addEventListener('change', cancelMotions);
 
   function validateInvoiceTaxCode() {
@@ -591,7 +599,7 @@
       showStep('payment');
       document.querySelector('#payment-title').focus();
     } catch (error) {
-      status.textContent = error.name === 'TimeoutError' ? 'Kết nối đang chậm. Vui lòng thử lại.' : error.message;
+      showRequestError(error.name === 'TimeoutError' ? 'Kết nối đang chậm. Vui lòng thử lại.' : error.message);
     } finally { setBusy(false); }
   });
 
@@ -640,7 +648,7 @@
     } catch (error) {
       if (error.message.includes('tải lại ảnh biên lai')) receiptHandle = null;
       if (error.message.includes('tải lại ảnh cá nhân')) portraitHandle = null;
-      status.textContent = error.name === 'TimeoutError' ? 'Kết nối đang chậm. Bạn có thể bấm gửi lại để kiểm tra kết quả đăng ký.' : error.message;
+      showRequestError(error.name === 'TimeoutError' ? 'Kết nối đang chậm. Bạn có thể bấm gửi lại để kiểm tra kết quả đăng ký.' : error.message);
     } finally { setBusy(false); }
   });
   document.addEventListener('vmaa:languagechange', () => {

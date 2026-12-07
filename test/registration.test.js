@@ -301,6 +301,36 @@ test('privacy consent is explicit and preserves the selected sharing scope in La
   }
 });
 
+test('current payment choices without the retired guest label allow all confirmation routes', async () => {
+  schema.find(field => field.field_id === config.fieldIds.payment).property.options = [config.paymentLabels.paid, config.paymentLabels.forum].map(name => ({ name }));
+  for (const [program, attendeeType, amount, reviewStatus] of [
+    [config.programs[1], 'paid', 0, 'pending_forum_review'],
+    [config.programs[0], 'paid', 1398000, 'pending_payment_review'],
+    [config.programs[2], 'paid', 1398000, 'pending_payment_review'],
+    [config.programs[0], 'guest', 0, 'pending_guest_review']
+  ]) {
+    const result = await invoke('payment', attendee({ program: program.value, attendeeType }));
+    assert.equal(result.status, 200, `${program.id}/${attendeeType}: ${result.data.error}`);
+    assert.equal(result.data.amount, amount);
+    assert.equal(result.data.reviewStatus, reviewStatus);
+    assert.equal(Boolean(result.data.qrDataURL), amount > 0);
+  }
+  const data = attendee({ program: config.programs[1].value });
+  assert.equal((await invoke('register', data)).status, 200);
+  assert.equal(createdRecords.get(requestId).payment, config.paymentLabels.forum);
+});
+
+test('unselected Lark option additions and removals do not block a valid registration', async () => {
+  const companySize = schema.find(field => field.field_id === config.fieldIds.companySize);
+  companySize.property.options = [{ name: config.companySizes[0] }, { name: 'Lựa chọn mới của BTC' }];
+  const industry = schema.find(field => field.field_id === config.fieldIds.industry);
+  industry.property.options.push({ name: 'Lĩnh vực mới của BTC' });
+  const data = attendee({ program: config.programs[1].value });
+  assert.equal((await invoke('payment', data)).status, 200);
+  assert.equal((await invoke('register', data)).status, 200);
+  assert.equal(createdRecords.get(requestId).companySize, config.companySizes[0]);
+});
+
 test('changed Lark choices stop payment before displaying a QR', async () => {
   const field = schema.find(item => item.field_id === config.fieldIds.connections);
   field.property.options = [{ name: 'Nhu cầu kết nối mới' }];
