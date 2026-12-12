@@ -146,7 +146,7 @@ window.VMAA_CONTENT = {
       "logo": "assets/partners/sctv-20261212.webp"
     },
     {
-      "name": "Nhịp Kinh Doanh – Viện Đào tạo, Tư vấn và Phát triển Kinh tế (IDE)",
+      "name": "Tạp chí Kinh tế và Phát triển",
       "tier": "media",
       "logo": "assets/partners/nhip-kinh-doanh-20261212.webp"
     },
