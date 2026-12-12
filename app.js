@@ -235,10 +235,10 @@
     const partnerGroups = [
       ['coorganizer', 'Đơn vị phối hợp tổ chức'],
       ['strategic', 'Đối tác chiến lược'],
+      ['media', 'Bảo trợ truyền thông'],
       ['gold', 'Nhà tài trợ Vàng'],
       ['silver', 'Nhà tài trợ Bạc'],
-      ['companion', 'Đơn vị đồng hành'],
-      ['media', 'Bảo trợ truyền thông']
+      ['companion', 'Đơn vị đồng hành']
     ];
     partnerGroups.forEach(([tier, label]) => {
       const partners = content.partners.filter(partner => partner.tier === tier);

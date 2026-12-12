@@ -1,4 +1,4 @@
-/* Updated from Nguyễn Thị Ích’s Zalo messages and attachments on 3 December 2026. */
+/* Updated from Nguyễn Thị Ích’s Zalo messages and Drive folders, 9–12 December 2026. */
 window.VMAA_CONTENT = {
   "event": {
     "name": "Diễn đàn M&A Miền Trung 2026",
@@ -26,6 +26,15 @@ window.VMAA_CONTENT = {
       "image": "assets/speakers/duong-thuy-dung-studio-20261123.webp",
       "imageStyle": "editorial",
       "bio": "Hơn 20 năm kinh nghiệm trong thị trường bất động sản và đầu tư tại Việt Nam. Phụ trách các mảng Định giá, Nghiên cứu và Tư vấn tại CBRE Việt Nam. Hội viên RICS (MRICS), chuyên về tài chính và đầu tư bất động sản."
+    },
+    {
+      "name": "A Vô Tô Phương",
+      "title": "Phó Giám đốc",
+      "organization": "Sở Tài chính thành phố Đà Nẵng",
+      "forumRole": "Diễn giả",
+      "image": "assets/speakers/a-vo-to-phuong-studio-20261212.webp",
+      "imageStyle": "editorial",
+      "bio": "Phó Giám đốc Sở Tài chính thành phố Đà Nẵng. Diễn giả tại Diễn đàn M&A Miền Trung 2026."
     },
     {
       "name": "TS. Nguyễn Đức Kiên",
@@ -104,22 +113,17 @@ window.VMAA_CONTENT = {
     {
       "name": "IPC M&A Vietnam",
       "tier": "coorganizer",
-      "logo": "assets/partners/ipc-ma-vietnam-20261201.webp"
+      "logo": "assets/partners/ipc-ma-vietnam-20261212.webp"
     },
     {
       "name": "Ban M&A Bất động sản – VMAA",
       "tier": "coorganizer",
-      "logo": "assets/partners/vmaa-real-estate-20261201.webp"
-    },
-    {
-      "name": "D2 Events",
-      "tier": "coorganizer",
-      "logo": "assets/partners/d2-events-20261201.webp"
+      "logo": "assets/partners/vmaa-real-estate-20261212.webp"
     },
     {
       "name": "DNIC – Trung tâm Đổi mới sáng tạo Đà Nẵng",
       "tier": "strategic",
-      "logo": "assets/partners/dnic-20261201.webp"
+      "logo": "assets/partners/dnic-20261212.webp"
     },
     {
       "name": "Hội Doanh nhân trẻ Đà Nẵng (YBA Đà Nẵng)",
@@ -129,97 +133,137 @@ window.VMAA_CONTENT = {
     {
       "name": "JCI Việt Nam",
       "tier": "strategic",
-      "logo": "assets/partners/jci-vietnam-20261201.webp"
+      "logo": "assets/partners/jci-vietnam-20261212.webp"
     },
     {
       "name": "IPA Đà Nẵng",
       "tier": "strategic",
-      "logo": "assets/partners/ipa-da-nang-20261203.webp"
-    },
-    {
-      "name": "LLEAD Capital",
-      "tier": "gold",
-      "logo": "assets/partners/llead-capital-20261201.webp"
-    },
-    {
-      "name": "Satori",
-      "tier": "silver",
-      "logo": "assets/partners/satori-20261201.webp"
-    },
-    {
-      "name": "City Land Digital",
-      "tier": "silver",
-      "logo": "assets/partners/city-land-digital-20261201.webp"
-    },
-    {
-      "name": "AnNam Partners",
-      "tier": "companion",
-      "logo": "assets/partners/annam-partners-20261201.webp",
-      "featured": true
-    },
-    {
-      "name": "WD Capital",
-      "tier": "companion",
-      "logo": "assets/partners/wd-capital-20261201.webp",
-      "featured": true
-    },
-    {
-      "name": "Ascentium",
-      "tier": "companion",
-      "logo": "assets/partners/ascentium-20261201.webp",
-      "featured": true
-    },
-    {
-      "name": "ASART Deal Advisory",
-      "tier": "companion",
-      "logo": "assets/partners/asart-20261201.webp",
-      "featured": true
-    },
-    {
-      "name": "CBRE",
-      "tier": "companion",
-      "logo": "assets/partners/cbre-20261201.webp",
-      "featured": true
-    },
-    {
-      "name": "M&A Việt Phát",
-      "tier": "companion",
-      "logo": "assets/partners/ma-viet-phat-20261201.webp"
-    },
-    {
-      "name": "JCI Hội An",
-      "tier": "companion",
-      "logo": "assets/partners/jci-hoi-an-20261201.webp"
-    },
-    {
-      "name": "Songhan Incubator",
-      "tier": "companion",
-      "logo": "assets/partners/songhan-incubator-20261201.webp"
-    },
-    {
-      "name": "DNES — Vườn ươm doanh nghiệp Đà Nẵng",
-      "tier": "companion",
-      "logo": "assets/partners/dnes-20261201.webp"
-    },
-    {
-      "name": "Zene Capital",
-      "tier": "companion",
-      "logo": "assets/partners/zene-capital-20261201.webp"
-    },
-    {
-      "name": "GoTek",
-      "tier": "companion",
-      "logo": "assets/partners/gotek-20261201.webp"
-    },
-    {
-      "name": "Startup Vietnam Foundation (SVF)",
-      "tier": "companion",
-      "logo": "assets/partners/svf-20261201.webp"
+      "logo": "assets/partners/ipa-da-nang-20261212.webp"
     },
     {
       "name": "SCTV",
       "tier": "media",
-      "logo": "assets/partners/sctv-20261201.webp"
+      "logo": "assets/partners/sctv-20261212.webp"
+    },
+    {
+      "name": "Nhịp Kinh Doanh – Viện Đào tạo, Tư vấn và Phát triển Kinh tế (IDE)",
+      "tier": "media",
+      "logo": "assets/partners/nhip-kinh-doanh-20261212.webp"
+    },
+    {
+      "name": "Tạp chí Doanh nghiệp Việt Nam",
+      "tier": "media",
+      "logo": "assets/partners/doanh-nghiep-viet-nam-20261212.webp"
+    },
+    {
+      "name": "LLEAD Capital",
+      "tier": "gold",
+      "logo": "assets/partners/llead-capital-20261212.webp"
+    },
+    {
+      "name": "Satori",
+      "tier": "gold",
+      "logo": "assets/partners/satori-20261212.webp"
+    },
+    {
+      "name": "City Land Digital",
+      "tier": "silver",
+      "logo": "assets/partners/city-land-digital-20261212.webp"
+    },
+    {
+      "name": "TRIMICO",
+      "tier": "silver",
+      "logo": "assets/partners/trimico-20261212.webp"
+    },
+    {
+      "name": "AnNam Partners",
+      "tier": "companion",
+      "logo": "assets/partners/annam-partners-20261212.webp"
+    },
+    {
+      "name": "WD Capital",
+      "tier": "companion",
+      "logo": "assets/partners/wd-capital-20261212.webp"
+    },
+    {
+      "name": "Ascentium",
+      "tier": "companion",
+      "logo": "assets/partners/ascentium-20261212.webp"
+    },
+    {
+      "name": "ASART Deal Advisory",
+      "tier": "companion",
+      "logo": "assets/partners/asart-20261212.webp"
+    },
+    {
+      "name": "CBRE",
+      "tier": "companion",
+      "logo": "assets/partners/cbre-20261212.webp"
+    },
+    {
+      "name": "M&A Việt Phát",
+      "tier": "companion",
+      "logo": "assets/partners/ma-viet-phat-20261212.webp"
+    },
+    {
+      "name": "JCI Hội An",
+      "tier": "companion",
+      "logo": "assets/partners/jci-hoi-an-20261212.webp"
+    },
+    {
+      "name": "DNES — Vườn ươm doanh nghiệp Đà Nẵng",
+      "tier": "companion",
+      "logo": "assets/partners/dnes-20261212.webp"
+    },
+    {
+      "name": "Zen Capital",
+      "tier": "companion",
+      "logo": "assets/partners/zen-capital-20261212.webp"
+    },
+    {
+      "name": "GoTek",
+      "tier": "companion",
+      "logo": "assets/partners/gotek-20261212.webp"
+    },
+    {
+      "name": "HODA Media",
+      "tier": "companion",
+      "logo": "assets/partners/hoda-media-20261212.webp"
+    },
+    {
+      "name": "SIYB Việt Nam",
+      "tier": "companion",
+      "logo": "assets/partners/siyb-vietnam-20261212.webp"
+    },
+    {
+      "name": "Khai Lưu Legal Advisory",
+      "tier": "companion",
+      "logo": "assets/partners/khai-luu-20261212.webp"
+    },
+    {
+      "name": "D2 Events",
+      "tier": "companion",
+      "logo": "assets/partners/d2-events-20261212.webp"
+    },
+    {
+      "name": "Trung tâm Trọng tài Thương mại M&A Việt Nam (MAAC)",
+      "tier": "companion",
+      "logo": "assets/partners/maac-20261212.webp"
+    },
+    {
+      "name": "Tổng đài Dịch vụ công Đà Nẵng 1022",
+      "tier": "companion",
+      "logo": "assets/partners/da-nang-1022-20261212.webp"
+    },
+    {
+      "name": "Truong Hai Lawfirm",
+      "tier": "companion",
+      "logo": "assets/partners/truong-hai-lawfirm-20261212.webp"
+    },
+    {
+      "name": "Transworld Business Advisors",
+      "tier": "companion",
+      "logo": "assets/partners/transworld-20261212.webp"
     }
   ],
   "tickets": {

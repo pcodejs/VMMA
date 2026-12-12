@@ -376,3 +376,6 @@ details[data-disclosure-expanded="false"] > summary > .disclosure-mark::after { 
 
 .registration-dialog .event-address { margin: 6px 0 12px; color: var(--registration-secondary); font-size: 14px; line-height: 1.8; }
 #main .registration .registration-venue .event-address { margin-top: 8px; color: var(--reading-secondary, #b8c0d4); font-size: 14px; line-height: 1.8; }
+
+.registration-dialog .registration-support { margin: 12px 0 20px; color: var(--registration-secondary); font-size: 13px; line-height: 1.8; text-wrap: pretty; }
+.registration-dialog .registration-support a { display: inline-block; min-height: 32px; padding: 4px 0; color: var(--lavender); text-underline-offset: 4px; }

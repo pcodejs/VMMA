@@ -99,12 +99,12 @@
   }
 
   function updateInvoiceFields() {
-    const requested = invoiceRequested.checked;
+    const requested = !config.inactiveFields.includes('invoiceType') && invoiceRequested.checked;
     const wasHidden = invoiceFields.hidden;
     if (window.VMAA_DISCLOSURE) window.VMAA_DISCLOSURE.setExpanded(invoiceFields, requested);
     else invoiceFields.hidden = !requested;
     invoiceFields.disabled = busy || !requested;
-    invoiceRequested.disabled = busy;
+    invoiceRequested.disabled = busy || config.inactiveFields.includes('invoiceType');
     invoiceRequested.setAttribute('aria-expanded', String(requested));
     if (!requested) {
       cancelInvoiceLookup();
@@ -427,7 +427,7 @@
       else item.removeAttribute('aria-current');
       item.dataset.complete = String(index < activeIndex);
     });
-    const descriptions = ['Bước 1 / 4 · Thông tin liên hệ', 'Bước 2 / 4 · Doanh nghiệp và kết nối', 'Bước 3 / 4 · Vé tham dự', 'Bước 4 / 4 · Xác nhận đăng ký'];
+    const descriptions = ['Bước 1 / 4 · Thông tin liên hệ', 'Bước 2 / 4 · Thông tin doanh nghiệp', 'Bước 3 / 4 · Vé tham dự', 'Bước 4 / 4 · Xác nhận đăng ký'];
     document.querySelector('#registration-step').textContent = step === 'success' ? 'ĐÃ TIẾP NHẬN THÔNG TIN' : descriptions[activeIndex];
     status.textContent = '';
     dialog.scrollTop = 0;
@@ -455,7 +455,7 @@
       setValidity(phone, normalizedPhone && !/^(?:\+?[1-9]\d{7,14}|0\d{8,10})$/.test(normalizedPhone) ? 'Số điện thoại chưa đúng định dạng.' : '');
     }
     if (panel.dataset.registrationPanel === 'company') {
-      setValidity(connections.querySelector('input'), connections.querySelector('input:checked') ? '' : 'Vui lòng chọn doanh nghiệp bạn muốn kết nối.');
+      if (!config.inactiveFields.includes('connections')) setValidity(connections.querySelector('input'), connections.querySelector('input:checked') ? '' : 'Vui lòng chọn doanh nghiệp bạn muốn kết nối.');
     }
     const invalid = [...panel.querySelectorAll('input, select, textarea')].find(field => field.willValidate && !field.validity.valid);
     if (invalid) { invalid.reportValidity(); return false; }
@@ -538,7 +538,7 @@
     const fields = new FormData(form);
     const selectedConnections = fields.getAll('connections');
     const firstConnection = connections.querySelector('input');
-    setValidity(firstConnection, selectedConnections.length ? '' : 'Vui lòng chọn doanh nghiệp bạn muốn kết nối.');
+    if (!config.inactiveFields.includes('connections')) setValidity(firstConnection, selectedConnections.length ? '' : 'Vui lòng chọn doanh nghiệp bạn muốn kết nối.');
     const invalidPanel = informationPanels.findIndex(panel => ![...panel.querySelectorAll('input, select, textarea')].every(field => !field.willValidate || field.validity.valid));
     if (invalidPanel !== -1) {
       showStep('information', invalidPanel);

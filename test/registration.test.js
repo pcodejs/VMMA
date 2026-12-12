@@ -211,14 +211,6 @@ test('optional portraits save to their own attachment field and cannot replace a
   assert.throws(() => receiptToken(upload.data.portraitHandle, requestId, validateRegistration({ ...data, program: config.programs[1].value }), 'portrait'), /cá nhân/);
 });
 
-test('invoice preference is preserved in Lark and rejects unknown choices', async () => {
-  const { validateRegistration, recordFields } = require('../lib/registration');
-  for (const invoiceType of config.invoiceTypes) {
-    assert.equal(recordFields(validateRegistration(attendee({ invoiceType, invoiceTaxCode: '0110596988', invoiceName: 'Công ty kiểm thử', invoiceAddress: 'Địa chỉ kiểm thử' })), schema).invoiceType, invoiceType);
-  }
-  assert.throws(() => validateRegistration(attendee({ invoiceType: 'invalid' })), /hóa đơn VAT/);
-});
-
 test('paused partner codes are rejected by every entry point and never change the standard price', async () => {
   const { validateRegistration } = require('../lib/registration');
   for (const code of ['VMAAVN', 'wdc', 'REFORUM', 'NOT-A-CODE']) {
@@ -287,7 +279,7 @@ test('long Vietnamese companion and VAT details can be submitted after the recei
   const result = await invoke('register', JSON.stringify(data));
   assert.equal(result.status, 200);
   assert.equal(createdRecords.get(requestId).companions, data.companions);
-  assert.equal(createdRecords.get(requestId).invoiceInfo, data.invoiceInfo);
+  assert.equal(createdRecords.get(requestId).invoiceInfo, undefined);
 });
 
 test('privacy consent is explicit and preserves the selected sharing scope in Lark', async () => {
@@ -321,19 +313,19 @@ test('current payment choices without the retired guest label allow all confirma
 });
 
 test('unselected Lark option additions and removals do not block a valid registration', async () => {
-  const companySize = schema.find(field => field.field_id === config.fieldIds.companySize);
-  companySize.property.options = [{ name: config.companySizes[0] }, { name: 'Lựa chọn mới của BTC' }];
+  const industryField = schema.find(field => field.field_id === config.fieldIds.industry);
+  industryField.property.options = [{ name: config.industries[3] }, { name: 'Lựa chọn mới của BTC' }];
   const industry = schema.find(field => field.field_id === config.fieldIds.industry);
   industry.property.options.push({ name: 'Lĩnh vực mới của BTC' });
   const data = attendee({ program: config.programs[1].value });
   assert.equal((await invoke('payment', data)).status, 200);
   assert.equal((await invoke('register', data)).status, 200);
-  assert.equal(createdRecords.get(requestId).companySize, config.companySizes[0]);
+  assert.equal(createdRecords.get(requestId).industry, config.industries[3]);
 });
 
 test('changed Lark choices stop payment before displaying a QR', async () => {
-  const field = schema.find(item => item.field_id === config.fieldIds.connections);
-  field.property.options = [{ name: 'Nhu cầu kết nối mới' }];
+  const field = schema.find(item => item.field_id === config.fieldIds.industry);
+  field.property.options = [{ name: 'Lĩnh vực mới' }];
   const result = await invoke('payment', attendee());
   assert.equal(result.status, 503);
   assert.equal(requests.some(request => request.url.startsWith('https://img.vietqr.io/')), false);
@@ -342,7 +334,7 @@ test('changed Lark choices stop payment before displaying a QR', async () => {
 test('registration refreshes Lark choices after a receipt has been prepared', async () => {
   const data = await paidAttendee();
   schema = structuredClone(schema);
-  schema.find(item => item.field_id === config.fieldIds.connections).property.options = [{ name: 'Nhu cầu kết nối mới' }];
+  schema.find(item => item.field_id === config.fieldIds.industry).property.options = [{ name: 'Lĩnh vực mới' }];
   const result = await invoke('register', data);
   assert.equal(result.status, 503);
   assert.equal(createdRecords.size, 0);
@@ -355,63 +347,6 @@ test('other industry requires a description and maps it to the matching Base fie
   const data = validateRegistration(attendee({ industry: 'Khác', industryOther: 'Năng lượng' }));
   assert.equal(recordFields(data, schema).industryOther, 'Năng lượng');
   assert.equal(validateRegistration(attendee({ industryOther: 'stale value' })).industryOther, '');
-});
-
-test('networking accepts multiple targets and requires a description for Other', async () => {
-  const { validateRegistration, recordFields } = require('../lib/registration');
-  for (const connectionsOther of [undefined, ' ', 'x'.repeat(201)]) {
-    assert.throws(() => validateRegistration(attendee({ connections: ['Khác'], connectionsOther })), /doanh nghiệp bạn muốn kết nối/);
-  }
-  const connections = [config.connections[0], config.connections[4], 'Khác'];
-  const data = validateRegistration(attendee({ connections: [...connections, connections[0]], connectionsOther: '  Nhà cung cấp công nghệ  ' }));
-  const mapped = recordFields(data, schema);
-  assert.deepEqual(mapped.connections, connections);
-  assert.equal(mapped.connectionsOther, 'Nhà cung cấp công nghệ');
-  assert.equal(validateRegistration(attendee({ connectionsOther: 'stale value' })).connectionsOther, '');
-  assert.equal(recordFields(validateRegistration(attendee()), schema).connectionsOther, undefined);
-  const result = await invoke('register', await paidAttendee({ connections, connectionsOther: 'Nhà cung cấp công nghệ' }));
-  assert.equal(result.status, 200);
-  assert.deepEqual(createdRecords.get(requestId).connections, connections);
-  assert.equal(createdRecords.get(requestId).connectionsOther, 'Nhà cung cấp công nghệ');
-  assert.deepEqual(createdRecords.get(requestId)[receiptFieldName], [{ file_token: 'test_receipt_token' }]);
-});
-
-test('obsolete session choices cannot be submitted as networking targets', async () => {
-  const result = await invoke('payment', attendee({ connections: ['Tham dự toàn bộ chương trình'] }));
-  assert.equal(result.status, 400);
-  assert.equal(requests.length, 0);
-});
-
-test('VAT invoice information is optional and preserves multiline text in Lark', async () => {
-  const { validateRegistration, recordFields } = require('../lib/registration');
-  assert.equal(recordFields(validateRegistration(attendee()), schema).invoiceInfo, undefined);
-  const invoiceInfo = 'DON VI KIEM THU\nMST 0000000000\nDia chi kiem thu\ntest@example.com';
-  const data = await paidAttendee({ invoiceInfo: `  ${invoiceInfo}  ` });
-  assert.equal((await invoke('register', data)).status, 200);
-  assert.equal(createdRecords.get(requestId).invoiceInfo, invoiceInfo);
-  assert.throws(() => validateRegistration(attendee({ invoiceInfo: 'x'.repeat(2001) })), /hóa đơn VAT/);
-  assert.throws(() => validateRegistration(attendee({ invoiceInfo: {} })), /hóa đơn VAT/);
-});
-
-test('company invoice fields and additional notes are saved together in the existing Lark VAT field', async () => {
-  const invoice = {
-    invoiceTaxCode: '0110596988-001', invoiceName: 'CÔNG TY KIỂM THỬ',
-    invoiceAddress: 'Địa chỉ doanh nghiệp', invoiceEmail: 'invoice@example.com',
-    invoiceInfo: 'Ghi chú bổ sung\nDòng thứ hai'
-  };
-  const result = await invoke('register', await paidAttendee(invoice));
-  assert.equal(result.status, 200);
-  assert.equal(createdRecords.get(requestId).invoiceInfo, [
-    'Mã số thuế: 0110596988001', 'Tên đơn vị: CÔNG TY KIỂM THỬ',
-    'Địa chỉ: Địa chỉ doanh nghiệp', 'Email nhận hóa đơn: invoice@example.com',
-    'Ghi chú bổ sung\nDòng thứ hai'
-  ].join('\n'));
-  assert.equal(createdRecords.get(requestId).invoiceTaxCode, undefined);
-  const { validateRegistration } = require('../lib/registration');
-  assert.throws(() => validateRegistration(attendee({ ...invoice, invoiceAddress: '' })), /địa chỉ/);
-  assert.throws(() => validateRegistration(attendee({ ...invoice, invoiceTaxCode: 'invalid' })), /Mã số thuế/);
-  assert.throws(() => validateRegistration(attendee({ ...invoice, invoiceEmail: 'invalid' })), /Email nhận hóa đơn/);
-  assert.throws(() => validateRegistration(attendee({ ...invoice, invoiceInfo: 'x'.repeat(1950) })), /quá dài/);
 });
 
 test('free forum registration saves its own review status without payment or guest exemption', async () => {
@@ -451,6 +386,27 @@ test('only server-owned review statuses can be introduced when saving to the cur
   assert.throws(() => recordFields({ ...validateRegistration(data), payment: 'Unexpected choice' }, schema), /đang được cập nhật/);
 });
 
+test('simplified Lark form accepts required fields without retired business and invoice questions', async () => {
+  const data = attendee({ program: config.programs[1].value });
+  for (const key of config.inactiveFields) delete data[key];
+  schema = schema.filter(field => !config.inactiveFields.some(key => config.fieldIds[key] === field.field_id));
+  const payment = await invoke('payment', data);
+  assert.equal(payment.status, 200);
+  assert.equal(payment.data.amount, 0);
+  const result = await invoke('register', data);
+  assert.equal(result.status, 200);
+  for (const key of config.inactiveFields) assert.equal(createdRecords.get(requestId)[key], undefined);
+  assert.equal(createdRecords.get(requestId).name, data.name);
+  assert.equal(createdRecords.get(requestId).industry, data.industry);
+  assert.equal(createdRecords.get(requestId).payment, config.paymentLabels.forum);
+});
+
+test('retired questions from an already-open tab do not block or write obsolete data', async () => {
+  const data = attendee({ program: config.programs[1].value, companySize: 'old choice', stage: 'old choice', connections: [], invoiceType: 'old choice', invoiceTaxCode: 'invalid', invoiceInfo: 'obsolete note' });
+  assert.equal((await invoke('register', data)).status, 200);
+  for (const key of config.inactiveFields) assert.equal(createdRecords.get(requestId)[key], undefined);
+});
+
 test('a normal registration requires an explicit transfer confirmation', async () => {
   const result = await invoke('register', attendee({ paymentConfirmed: false }));
   assert.equal(result.status, 400);
@@ -463,7 +419,7 @@ test('retries keep the same Lark idempotency token and exact field mapping', asy
   assert.equal((await invoke('register', data)).status, 200);
   assert.equal((await invoke('register', data)).status, 200);
   assert.equal(createdRecords.size, 1);
-  assert.deepEqual(createdRecords.get(requestId).connections, data.connections);
+  assert.equal(createdRecords.get(requestId).connections, undefined);
   assert.equal(createdRecords.get(requestId).payment, config.paymentLabels.paid);
   assert.equal(createdRecords.get(requestId).phone, data.phone);
   assert.deepEqual(createdRecords.get(requestId)[receiptFieldName], [{ file_token: 'test_receipt_token' }]);
@@ -531,7 +487,7 @@ test('changed Base schema blocks payment rather than accepting an incomplete map
 });
 
 test('invalid input, malformed JSON and cross-origin requests are rejected', async () => {
-  for (const override of [{ phone: '123' }, { email: 'invalid' }, { connections: [] }, { quantity: '6 vé' }, { attendeeType: 'invalid' }]) {
+  for (const override of [{ phone: '123' }, { email: 'invalid' }, { quantity: '6 vé' }, { attendeeType: 'invalid' }]) {
     assert.equal((await invoke('payment', attendee(override))).status, 400);
   }
   assert.equal((await invoke('payment', '{broken')).status, 400);

@@ -7,6 +7,7 @@
     ],
     invoiceTypes: ['Có. Xuất hoá đơn công ty', 'Có. Xuất hoá đơn cá nhân', 'Không'],
     partnerCodesEnabled: false,
+    inactiveFields: ['companySize', 'stage', 'connections', 'connectionsOther', 'invoiceType', 'invoiceInfo', 'inviteCode'],
     receiptFieldId: 'fld1O49NDC',
     portraitFieldId: 'fldT5iX3Qd',
     maxReceiptBytes: 2 * 1024 * 1024,
