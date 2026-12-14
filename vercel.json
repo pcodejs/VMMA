@@ -8,7 +8,8 @@
     { "source": "/dien-dan-m&a-mien-trung-2026", "destination": "/dien-dan-ma-mien-trung-2026", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/dien-dan-ma-mien-trung-2026", "destination": "/index.html" }
+    { "source": "/dien-dan-ma-mien-trung-2026", "destination": "/index.html" },
+    { "source": "/album", "destination": "/album.html" }
   ],
   "functions": { "api/*.js": { "maxDuration": 30, "includeFiles": "assets/partners/vmaa.webp" } }
 }
